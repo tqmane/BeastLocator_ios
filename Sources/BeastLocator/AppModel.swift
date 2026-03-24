@@ -280,6 +280,14 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         nonJapaneseLanguageEnabled
     }
 
+    var supportsWidgets: Bool {
+        AppRuntime.supportsWidgets
+    }
+
+    var supportsLiveActivities: Bool {
+        AppRuntime.supportsLiveActivities
+    }
+
     private var authorizationStatus: CLAuthorizationStatus {
         locationCoordinator.authorizationStatus
     }
@@ -331,6 +339,13 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     func setLiveUpdateEnabled(_ enabled: Bool) {
+        guard supportsLiveActivities else {
+            liveUpdateEnabled = false
+            store.liveUpdateEnabled = false
+            store.clearLiveUpdateAnchorDistanceMeters()
+            notificationCoordinator.endApproachActivity()
+            return
+        }
         liveUpdateEnabled = enabled
         store.liveUpdateEnabled = enabled
         if !enabled {
@@ -373,6 +388,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     func setWidgetBearingMode(_ mode: WidgetBearingMode) {
+        guard supportsWidgets else { return }
         widgetBearingMode = mode
         store.widgetBearingMode = mode
         forceWidgetReload()

@@ -5,8 +5,8 @@ public final class SharedStore: @unchecked Sendable {
 
     public let defaults: UserDefaults
 
-    public init(defaults: UserDefaults? = UserDefaults(suiteName: AppConstants.appGroupID)) {
-        self.defaults = defaults ?? .standard
+    public init(defaults: UserDefaults? = nil) {
+        self.defaults = defaults ?? SharedStore.makeDefaults() ?? .standard
     }
 
     public var radiusKilometers: Double {
@@ -298,6 +298,11 @@ public final class SharedStore: @unchecked Sendable {
         static let backgroundPermissionGuideShown = "background_permission_guide_shown"
         static let welcomeCompleted = "welcome_completed"
         static let arrivalDestinationName = "arrival_destination_name"
+    }
+
+    private static func makeDefaults() -> UserDefaults? {
+        guard let appGroupID = AppConstants.appGroupID else { return nil }
+        return UserDefaults(suiteName: appGroupID)
     }
 }
 

@@ -3,6 +3,7 @@ import CoreFoundation
 
 public enum AppRuntime {
     public static let appGroupInfoKey = "BeastLocatorAppGroupID"
+    public static let widgetSupportInfoKey = "BeastLocatorSupportsWidgets"
 
     public static let bundle: Bundle = {
         let resolved = Bundle(for: BundleProbe.self)
@@ -13,8 +14,17 @@ public enum AppRuntime {
         normalizedURL(for: bundle) != normalizedURL(for: .main)
     }
 
-    public static var configuredAppGroupID: String {
-        stringValue(forKey: appGroupInfoKey, bundles: [bundle, .main]) ?? AppConstants.defaultAppGroupID
+    public static var configuredAppGroupID: String? {
+        stringValue(forKey: appGroupInfoKey, bundles: [bundle, .main])
+    }
+
+    public static var supportsWidgets: Bool {
+        boolValue(forKey: widgetSupportInfoKey, bundles: [bundle, .main])
+        ?? (configuredAppGroupID != nil)
+    }
+
+    public static var supportsLiveActivities: Bool {
+        boolValue(forKey: "NSSupportsLiveActivities", bundles: [bundle, .main]) ?? false
     }
 
     public static var canRequestLocationAuthorization: Bool {
@@ -44,6 +54,7 @@ public enum AppRuntime {
 
     private static let forwardedInfoKeys = [
         "BeastLocatorAppGroupID",
+        "BeastLocatorSupportsWidgets",
         "BeastLocatorVersionLabel",
         "BeastLocatorRevisionID",
         "CFBundleDisplayName",
@@ -67,6 +78,29 @@ public enum AppRuntime {
             let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
             if !trimmed.isEmpty {
                 return trimmed
+            }
+        }
+        return nil
+    }
+
+    private static func boolValue(forKey key: String, bundles: [Bundle]) -> Bool? {
+        for bundle in bundles {
+            guard let value = bundle.object(forInfoDictionaryKey: key) else { continue }
+            switch value {
+            case let bool as Bool:
+                return bool
+            case let number as NSNumber:
+                return number.boolValue
+            case let string as String:
+                let normalized = string.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                if ["1", "true", "yes"].contains(normalized) {
+                    return true
+                }
+                if ["0", "false", "no"].contains(normalized) {
+                    return false
+                }
+            default:
+                continue
             }
         }
         return nil

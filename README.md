@@ -41,13 +41,33 @@ Stableビルドでは隠し機能とする予定ですが、Beta では設定画
 
 Xcode を使わず、`xtool` で IPA を生成します
 
+### どの build を使うか
+
+- TrollStore 用: `make trollstore`
+- AltStore / SideStore / 通常証明書 / LiveContainer 用: `make sideload`
+
+`sideload` 版は、通常のサイドロードで使えない App Group entitlement と Widget 拡張を落とした構成です。iOS 17 以降で「整合性を確認できませんでした」になりやすい構成を避けるため、通常署名ではこちらを使ってください
+
+### コマンド
+
 ```sh
-xtool dev build --ipa
+make trollstore
+make sideload
 ```
 
-生成物は `xtool/BeastLocator.ipa` に出力されます
+生成物は以下に出力されます
 
-ウィジェット / Live Activity を有効にしたまま通常署名で配布する場合は、メイン app と `PlugIns/BeastLocatorWidget.appex` の両方を同じチームで再署名し、`Config/App.entitlements` / `Config/BeastLocatorWidget.entitlements` と各 Info.plist の `BeastLocatorAppGroupID` を同じ App Group に揃えてください
+- `xtool/BeastLocator-trollstore.ipa`
+- `xtool/BeastLocator-sideload.ipa`
+
+内部的には `.build/variants/<variant>/workspace` に variant ごとの staging workspace を生成し、その中で `xtool dev build --ipa --configuration release` を実行します
+
+### variant の違い
+
+- `trollstore`: App Group entitlement あり、Widget / Live Activity あり
+- `sideload`: App Group entitlement なし、Widget 拡張なし、Live Activity 無効
+
+従来どおり単体で `xtool dev build --ipa` を叩くと、追跡対象の `xtool.yml` と `Config/App.entitlements` をそのまま使うため、実質的には TrollStore 向けに近い構成になります
 
 ## クレジット
 

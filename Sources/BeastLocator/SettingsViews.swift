@@ -47,27 +47,29 @@ struct SettingsScreen: View {
                             }
                         }
 
-                        SectionCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                SectionTitle(text: model.text("widget_settings_title"))
-                                Text(model.text("widget_settings_help"))
-                                    .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
-                                    .font(.system(size: 12))
+                        if model.supportsWidgets {
+                            SectionCard {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    SectionTitle(text: model.text("widget_settings_title"))
+                                    Text(model.text("widget_settings_help"))
+                                        .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
+                                        .font(.system(size: 12))
 
-                                AccentCaption(text: model.text("widget_bearing_mode_title"))
-                                    .padding(.top, 4)
+                                    AccentCaption(text: model.text("widget_bearing_mode_title"))
+                                        .padding(.top, 4)
 
-                                SelectionButton(
-                                    title: model.text("widget_bearing_mode_absolute"),
-                                    selected: model.widgetBearingMode == .absolute
-                                ) {
-                                    model.setWidgetBearingMode(.absolute)
-                                }
-                                SelectionButton(
-                                    title: model.text("widget_bearing_mode_relative"),
-                                    selected: model.widgetBearingMode == .relative
-                                ) {
-                                    model.setWidgetBearingMode(.relative)
+                                    SelectionButton(
+                                        title: model.text("widget_bearing_mode_absolute"),
+                                        selected: model.widgetBearingMode == .absolute
+                                    ) {
+                                        model.setWidgetBearingMode(.absolute)
+                                    }
+                                    SelectionButton(
+                                        title: model.text("widget_bearing_mode_relative"),
+                                        selected: model.widgetBearingMode == .relative
+                                    ) {
+                                        model.setWidgetBearingMode(.relative)
+                                    }
                                 }
                             }
                         }
@@ -154,35 +156,37 @@ struct SettingsScreen: View {
                                     )
                                 )
 
-                                ToggleRow(
-                                    title: model.text("live_update_toggle"),
-                                    help: model.text("live_update_toggle_help"),
-                                    isOn: Binding(
-                                        get: { model.liveUpdateEnabled },
-                                        set: { model.setLiveUpdateEnabled($0) }
+                                if model.supportsLiveActivities {
+                                    ToggleRow(
+                                        title: model.text("live_update_toggle"),
+                                        help: model.text("live_update_toggle_help"),
+                                        isOn: Binding(
+                                            get: { model.liveUpdateEnabled },
+                                            set: { model.setLiveUpdateEnabled($0) }
+                                        )
                                     )
-                                )
 
-                                AccentCaption(text: model.text("live_update_start_distance_title"))
-                                    .padding(.top, 2)
-                                Text(model.text("live_update_start_distance_help"))
-                                    .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
-                                    .font(.system(size: 12))
-                                Text(model.liveUpdateDistanceLabel)
-                                    .font(.system(size: 24, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(AppTheme.onSurface(for: colorScheme))
+                                    AccentCaption(text: model.text("live_update_start_distance_title"))
+                                        .padding(.top, 2)
+                                    Text(model.text("live_update_start_distance_help"))
+                                        .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
+                                        .font(.system(size: 12))
+                                    Text(model.liveUpdateDistanceLabel)
+                                        .font(.system(size: 24, weight: .bold, design: .monospaced))
+                                        .foregroundStyle(AppTheme.onSurface(for: colorScheme))
+                                        .opacity(model.liveUpdateEnabled ? 1 : 0.5)
+                                    Slider(
+                                        value: Binding(
+                                            get: { Double(model.liveUpdateStartDistanceMeters) },
+                                            set: { model.setLiveUpdateStartDistance(Int($0.rounded())) }
+                                        ),
+                                        in: Double(AppConstants.minimumMeterSetting)...Double(AppConstants.maximumMeterSetting),
+                                        step: 100
+                                    )
+                                    .tint(AppTheme.primary(for: colorScheme))
+                                    .disabled(!model.liveUpdateEnabled)
                                     .opacity(model.liveUpdateEnabled ? 1 : 0.5)
-                                Slider(
-                                    value: Binding(
-                                        get: { Double(model.liveUpdateStartDistanceMeters) },
-                                        set: { model.setLiveUpdateStartDistance(Int($0.rounded())) }
-                                    ),
-                                    in: Double(AppConstants.minimumMeterSetting)...Double(AppConstants.maximumMeterSetting),
-                                    step: 100
-                                )
-                                .tint(AppTheme.primary(for: colorScheme))
-                                .disabled(!model.liveUpdateEnabled)
-                                .opacity(model.liveUpdateEnabled ? 1 : 0.5)
+                                }
                             }
                         }
 

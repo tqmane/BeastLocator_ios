@@ -41,13 +41,15 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
     }
 
     func updateWidgets() {
-        guard !AppRuntime.isHostedByAnotherApp else { return }
+        guard AppRuntime.supportsWidgets, !AppRuntime.isHostedByAnotherApp else { return }
         WidgetCenter.shared.reloadAllTimelines()
     }
 
     func endApproachActivity() {
         #if canImport(ActivityKit)
-        if #available(iOS 16.1, *), !AppRuntime.isHostedByAnotherApp {
+        if #available(iOS 16.1, *),
+           AppRuntime.supportsLiveActivities,
+           !AppRuntime.isHostedByAnotherApp {
             Task {
                 for activity in Activity<ApproachProgressAttributes>.activities {
                     await activity.end(nil, dismissalPolicy: .immediate)
@@ -60,6 +62,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
     func updateApproachActivity(distanceMeters: Double, progressPercent: Int, destination: DestinationCoordinate, isArrived: Bool) {
         #if canImport(ActivityKit)
         guard #available(iOS 16.1, *) else { return }
+        guard AppRuntime.supportsLiveActivities else { return }
         guard !AppRuntime.isHostedByAnotherApp else { return }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
 
