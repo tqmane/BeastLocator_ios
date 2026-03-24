@@ -5,13 +5,13 @@
     <key>CFBundleDisplayName</key>
     <string>BeastLocator</string>
     <key>CFBundleShortVersionString</key>
-    <string>0.9.0</string>
+    <string>0.9.1</string>
     <key>CFBundleVersion</key>
-    <string>202603241</string>
+    <string>202603242</string>
     <key>BeastLocatorVersionLabel</key>
-    <string>0.9.0-Beta</string>
+    <string>0.9.1-Beta</string>
     <key>BeastLocatorRevisionID</key>
-    <string>260324_000001</string>
+    <string>260324_000002</string>
     <key>BeastLocatorAppGroupID</key>
     <string>group.jp.linkserver.beastlocatorios</string>
     <key>BeastLocatorSupportsWidgets</key>

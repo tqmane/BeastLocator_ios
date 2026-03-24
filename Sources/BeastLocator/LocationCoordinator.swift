@@ -72,10 +72,11 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
             return
         }
 
-        manager.allowsBackgroundLocationUpdates = backgroundEnabled
-        manager.showsBackgroundLocationIndicator = backgroundEnabled
+        let backgroundCapable = backgroundEnabled && AppRuntime.supportsBackgroundLocation
+        manager.allowsBackgroundLocationUpdates = backgroundCapable
+        manager.showsBackgroundLocationIndicator = backgroundCapable
         manager.startUpdatingLocation()
-        if backgroundEnabled {
+        if backgroundCapable {
             manager.startMonitoringSignificantLocationChanges()
         } else {
             manager.stopMonitoringSignificantLocationChanges()
@@ -87,7 +88,9 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
         for region in manager.monitoredRegions {
             manager.stopMonitoring(for: region)
         }
-        guard enableBackgroundRegion, let destination else {
+        guard enableBackgroundRegion,
+              AppRuntime.supportsBackgroundLocation,
+              let destination else {
             return
         }
         let region = CLCircularRegion(

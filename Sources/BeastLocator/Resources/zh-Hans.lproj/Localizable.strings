@@ -73,6 +73,10 @@
 "experimental_language_toggle" = "使用日语以外的语言";
 "experimental_language_toggle_help" = "目前支持简体中文和英语。";
 "experimental_language_open_settings" = "前往语言设置";
+"experimental_compass_title" = "指南针";
+"experimental_compass_help" = "方位显示相关设置";
+"experimental_compass_smoothing_toggle" = "平滑野兽先辈的动作";
+"experimental_compass_smoothing_toggle_help" = "开启后，可以使野兽先辈的动作更加平滑";
 "back" = "返回";
 "about_section_title" = "关于本应用";
 "about_section_help" = "显示应用信息和开源许可";
@@ -112,7 +116,8 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "更新信息";
 "about_update_latest_format" = "当前版本: %@ (%d)";
-"about_update_notes" = "最新更新内容：\n• 首次预发布\n• 删除了未使用的功能\n• 新增了欢迎页面\n• 其他漏洞修复";
+"about_update_notes" = "最新更新内容：\n• 修复了指南针数值异常时导致程序崩溃的问题\n• 修复了位置权限请求对话框可以重复弹出的问题\n• 在“关于本应用”界面添加了彩蛋\n• 其他缺陷修复";
+"about_easter_egg_title" = "彩蛋";
 "about_oss_title" = "开源许可";
 "about_oss_help" = "查看各库的许可信息、URL 及正文";
 "oss_screen_title" = "开源许可";

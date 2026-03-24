@@ -1,6 +1,7 @@
 XTOOL ?= xtool
 CONFIGURATION ?= release
 VARIANT_SCRIPT := tools/build_variant.sh
+.DEFAULT_GOAL := help
 
 .PHONY: help trollstore sideload prepare-trollstore prepare-sideload clean-variants
 

@@ -166,21 +166,26 @@ private struct WidgetContentView: View {
 
     private var displayRotation: Double {
         guard let location = entry.snapshot.currentLocation else { return 0 }
-        let bearing = GeoMath.bearingDegrees(from: location, to: entry.snapshot.destination)
+        guard let bearing = GeoMath.safeBearingDegrees(from: location, to: entry.snapshot.destination) else {
+            return 0
+        }
         let displayBearing: Double
         if entry.snapshot.widgetBearingMode == .relative, let heading = entry.snapshot.lastKnownHeading {
             displayBearing = GeoMath.normalizeTo360(bearing - heading)
         } else {
             displayBearing = bearing
         }
-        return GeoMath.normalizeTo360(displayBearing - 45)
+        let normalized = GeoMath.normalizeTo360(displayBearing - 45)
+        return normalized.isFinite ? normalized : 0
     }
 
     private var resolvedDistanceText: String {
         guard let currentLocation = entry.snapshot.currentLocation else {
             return localizer.text("widget_waiting_location")
         }
-        let distance = GeoMath.distanceMeters(from: currentLocation, to: entry.snapshot.destination)
+        guard let distance = GeoMath.safeDistanceMeters(from: currentLocation, to: entry.snapshot.destination) else {
+            return localizer.text("widget_waiting_location")
+        }
         return GeoMath.formattedWidgetDistanceValue(distance)
     }
 
@@ -188,7 +193,9 @@ private struct WidgetContentView: View {
         guard let currentLocation = entry.snapshot.currentLocation else {
             return localizer.text("widget_waiting_location")
         }
-        let bearing = GeoMath.bearingDegrees(from: currentLocation, to: entry.snapshot.destination)
+        guard let bearing = GeoMath.safeBearingDegrees(from: currentLocation, to: entry.snapshot.destination) else {
+            return localizer.text("widget_waiting_location")
+        }
         return localizer.format("direction_label", GeoMath.cardinalFromBearing(bearing))
     }
 

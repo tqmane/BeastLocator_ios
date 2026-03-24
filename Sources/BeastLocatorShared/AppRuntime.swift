@@ -4,27 +4,22 @@ import CoreFoundation
 public enum AppRuntime {
     public static let appGroupInfoKey = "BeastLocatorAppGroupID"
     public static let widgetSupportInfoKey = "BeastLocatorSupportsWidgets"
-
-    public static let bundle: Bundle = {
-        let resolved = Bundle(for: BundleProbe.self)
-        return normalizedURL(for: resolved) == normalizedURL(for: .main) ? .main : resolved
-    }()
-
-    public static var isHostedByAnotherApp: Bool {
-        normalizedURL(for: bundle) != normalizedURL(for: .main)
-    }
+    public static let isHostedByAnotherApp = detectHostedMainBundle()
 
     public static var configuredAppGroupID: String? {
-        stringValue(forKey: appGroupInfoKey, bundles: [bundle, .main])
+        normalizedString(AppVariantConfig.appGroupID)
     }
 
     public static var supportsWidgets: Bool {
-        boolValue(forKey: widgetSupportInfoKey, bundles: [bundle, .main])
-        ?? (configuredAppGroupID != nil)
+        AppVariantConfig.supportsWidgets
     }
 
     public static var supportsLiveActivities: Bool {
-        boolValue(forKey: "NSSupportsLiveActivities", bundles: [bundle, .main]) ?? false
+        AppVariantConfig.supportsLiveActivities
+    }
+
+    public static var supportsBackgroundLocation: Bool {
+        hostBackgroundModes.contains("location")
     }
 
     public static var canRequestLocationAuthorization: Bool {
@@ -44,82 +39,79 @@ public enum AppRuntime {
         }
 
         let mutableInfoDictionary = unsafeBitCast(infoDictionary, to: NSMutableDictionary.self)
-        for key in forwardedInfoKeys {
+        for (key, value) in forwardedInfoValues() {
+            // Keep existing host values when they already exist so hosted launches
+            // do not clobber container-specific settings. This favors safety over
+            // forcing BeastLocator-specific background modes into another app.
             guard !hasNonEmptyValue(mutableInfoDictionary[key]) else { continue }
-            if let value = bundle.object(forInfoDictionaryKey: key) {
-                mutableInfoDictionary[key] = value
-            }
+            mutableInfoDictionary[key] = value
         }
     }
 
-    private static let forwardedInfoKeys = [
-        "BeastLocatorAppGroupID",
-        "BeastLocatorSupportsWidgets",
-        "BeastLocatorVersionLabel",
-        "BeastLocatorRevisionID",
-        "CFBundleDisplayName",
-        "CFBundleName",
-        "CFBundleShortVersionString",
-        "CFBundleVersion",
-        "NSLocationWhenInUseUsageDescription",
-        "NSLocationAlwaysAndWhenInUseUsageDescription",
-        "NSLocationAlwaysUsageDescription",
-        "NSMotionUsageDescription",
-        "NSSupportsLiveActivities",
-    ]
+    private static func forwardedInfoValues() -> [String: Any] {
+        var values: [String: Any] = [
+            appGroupInfoKey: AppVariantConfig.appGroupID ?? "",
+            widgetSupportInfoKey: AppVariantConfig.supportsWidgets,
+            "BeastLocatorVersionLabel": AppVariantConfig.versionLabel,
+            "BeastLocatorRevisionID": AppVariantConfig.revisionID,
+            "CFBundleDisplayName": AppVariantConfig.displayName,
+            "CFBundleName": AppVariantConfig.bundleName,
+            "CFBundleShortVersionString": AppVariantConfig.shortVersion,
+            "CFBundleVersion": AppVariantConfig.buildNumber,
+            "NSLocationWhenInUseUsageDescription": AppVariantConfig.locationWhenInUseUsageDescription,
+            "NSLocationAlwaysAndWhenInUseUsageDescription": AppVariantConfig.locationAlwaysAndWhenInUseUsageDescription,
+            "NSLocationAlwaysUsageDescription": AppVariantConfig.locationAlwaysUsageDescription,
+            "NSMotionUsageDescription": AppVariantConfig.motionUsageDescription,
+            "NSSupportsLiveActivities": AppVariantConfig.supportsLiveActivities,
+        ]
+        if !AppVariantConfig.supportedInterfaceOrientations.isEmpty {
+            values["UISupportedInterfaceOrientations"] = AppVariantConfig.supportedInterfaceOrientations
+        }
+        return values
+    }
+
+    private static var hostBackgroundModes: Set<String> {
+        Set(arrayValue(forKey: "UIBackgroundModes", bundle: .main).map { $0.lowercased() })
+    }
+
+    private static func detectHostedMainBundle() -> Bool {
+        let mainBundle = Bundle.main
+        if hasNonEmptyValue(mainBundle.object(forInfoDictionaryKey: "BeastLocatorVersionLabel")) {
+            return false
+        }
+        if normalizedString(mainBundle.bundleIdentifier) == AppVariantConfig.bundleIdentifier {
+            return false
+        }
+        return true
+    }
 
     private static func hostBundleHasUsageDescription(_ key: String) -> Bool {
         hasNonEmptyValue(Bundle.main.object(forInfoDictionaryKey: key))
     }
 
-    private static func stringValue(forKey key: String, bundles: [Bundle]) -> String? {
-        for bundle in bundles {
-            guard let value = bundle.object(forInfoDictionaryKey: key) as? String else { continue }
-            let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !trimmed.isEmpty {
-                return trimmed
-            }
-        }
-        return nil
+    private static func arrayValue(forKey key: String, bundle: Bundle) -> [String] {
+        guard let values = bundle.object(forInfoDictionaryKey: key) as? [String] else { return [] }
+        return values
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
     }
 
-    private static func boolValue(forKey key: String, bundles: [Bundle]) -> Bool? {
-        for bundle in bundles {
-            guard let value = bundle.object(forInfoDictionaryKey: key) else { continue }
-            switch value {
-            case let bool as Bool:
-                return bool
-            case let number as NSNumber:
-                return number.boolValue
-            case let string as String:
-                let normalized = string.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-                if ["1", "true", "yes"].contains(normalized) {
-                    return true
-                }
-                if ["0", "false", "no"].contains(normalized) {
-                    return false
-                }
-            default:
-                continue
-            }
-        }
-        return nil
+    private static func normalizedString(_ value: Any?) -> String? {
+        guard let string = value as? String else { return nil }
+        let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
     }
 
     private static func hasNonEmptyValue(_ value: Any?) -> Bool {
         switch value {
         case let string as String:
             return !string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case let array as [Any]:
+            return !array.isEmpty
         case nil:
             return false
         default:
             return true
         }
     }
-
-    private static func normalizedURL(for bundle: Bundle) -> URL {
-        bundle.bundleURL.standardizedFileURL.resolvingSymlinksInPath()
-    }
 }
-
-private final class BundleProbe: NSObject {}

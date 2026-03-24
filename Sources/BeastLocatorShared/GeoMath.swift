@@ -3,10 +3,22 @@ import CoreLocation
 
 public enum GeoMath {
     public static func distanceMeters(from: DestinationCoordinate, to: DestinationCoordinate) -> CLLocationDistance {
-        from.location.distance(from: to.location)
+        safeDistanceMeters(from: from, to: to) ?? .nan
+    }
+
+    public static func safeDistanceMeters(from: DestinationCoordinate, to: DestinationCoordinate) -> CLLocationDistance? {
+        guard isFiniteCoordinate(from), isFiniteCoordinate(to) else { return nil }
+        let distance = from.location.distance(from: to.location)
+        guard distance.isFinite, distance >= 0 else { return nil }
+        return distance
     }
 
     public static func bearingDegrees(from: DestinationCoordinate, to: DestinationCoordinate) -> Double {
+        safeBearingDegrees(from: from, to: to) ?? .nan
+    }
+
+    public static func safeBearingDegrees(from: DestinationCoordinate, to: DestinationCoordinate) -> Double? {
+        guard isFiniteCoordinate(from), isFiniteCoordinate(to) else { return nil }
         let lat1 = from.lat * .pi / 180
         let lon1 = from.lng * .pi / 180
         let lat2 = to.lat * .pi / 180
@@ -15,21 +27,25 @@ public enum GeoMath {
         let y = sin(dLon) * cos(lat2)
         let x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon)
         let radians = atan2(y, x)
-        return normalizeTo360(radians * 180 / .pi)
+        let bearing = normalizeTo360(radians * 180 / .pi)
+        return bearing.isFinite ? bearing : nil
     }
 
     public static func cardinalFromBearing(_ bearing: Double) -> String {
         let directions = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+        guard bearing.isFinite else { return directions[0] }
         let index = Int(((bearing + 22.5).truncatingRemainder(dividingBy: 360)) / 45) % directions.count
         return directions[index]
     }
 
     public static func normalizeTo360(_ value: Double) -> Double {
+        guard value.isFinite else { return .nan }
         let mod = value.truncatingRemainder(dividingBy: 360)
         return mod < 0 ? mod + 360 : mod
     }
 
     public static func normalizeSignedRotation(_ value: Double) -> Double {
+        guard value.isFinite else { return .nan }
         var normalized = value.truncatingRemainder(dividingBy: 360)
         if normalized > 180 { normalized -= 360 }
         if normalized < -180 { normalized += 360 }
@@ -42,6 +58,11 @@ public enum GeoMath {
         distanceMeters: Double,
         bearingDegrees: Double
     ) -> DestinationCoordinate {
+        guard isFiniteCoordinate(destination),
+              distanceMeters.isFinite,
+              bearingDegrees.isFinite else {
+            return destination
+        }
         let earthRadius = 6_371_000.0
         let angularDistance = distanceMeters / earthRadius
         let bearing = bearingDegrees * .pi / 180
@@ -90,10 +111,12 @@ public enum GeoMath {
     }
 
     public static func formattedCoordinate(_ value: Double) -> String {
-        String(format: "%.6f", locale: Locale(identifier: "en_US_POSIX"), value)
+        guard value.isFinite else { return "--" }
+        return String(format: "%.6f", locale: Locale(identifier: "en_US_POSIX"), value)
     }
 
     public static func formattedDistanceValue(_ distanceMeters: Double) -> String {
+        guard distanceMeters.isFinite else { return "--" }
         if distanceMeters >= 1000 {
             return String(format: "%.2f km", locale: Locale(identifier: "en_US_POSIX"), distanceMeters / 1000)
         }
@@ -101,6 +124,7 @@ public enum GeoMath {
     }
 
     public static func formattedWidgetDistanceValue(_ distanceMeters: Double) -> String {
+        guard distanceMeters.isFinite else { return "--" }
         if distanceMeters >= 1000 {
             let kilometers = distanceMeters / 1000
             if kilometers >= 100 {
@@ -109,5 +133,9 @@ public enum GeoMath {
             return String(format: "%.1f km", locale: Locale(identifier: "en_US_POSIX"), kilometers)
         }
         return "\(Int(distanceMeters.rounded())) m"
+    }
+
+    private static func isFiniteCoordinate(_ coordinate: DestinationCoordinate) -> Bool {
+        coordinate.lat.isFinite && coordinate.lng.isFinite
     }
 }

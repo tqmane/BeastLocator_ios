@@ -73,6 +73,10 @@
 "experimental_language_toggle" = "日本語以外の言語を使用する";
 "experimental_language_toggle_help" = "現在は簡体中国語、英語に対応しています";
 "experimental_language_open_settings" = "言語設定に進む";
+"experimental_compass_title" = "コンパス";
+"experimental_compass_help" = "方位表示に関する設定";
+"experimental_compass_smoothing_toggle" = "野獣先輩の動きを平滑化";
+"experimental_compass_smoothing_toggle_help" = "ONにすることで、野獣先輩の動きを多少滑らかにすることができます";
 "back" = "戻る";
 "about_section_title" = "このアプリについて";
 "about_section_help" = "アプリ情報とオープンソースライセンスを表示します";
@@ -112,7 +116,8 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "更新情報";
 "about_update_latest_format" = "現在のバージョン: %@ (%d)";
-"about_update_notes" = "最新の更新内容:\n• 最初のプレリリース\n• 未使用の機能を削除\n• ウェルカムページを追加\n• その他のバグ修正";
+"about_update_notes" = "最新の更新内容:\n• コンパスの値がおかしい場合にクラッシュする問題を修正\n• 位置情報の許可を求めるダイアログが無限に増殖できてしまう問題を修正\n• アプリ情報画面にイースターエッグを追加\n• その他のバグ修正";
+"about_easter_egg_title" = "イースターエッグ";
 "about_oss_title" = "オープンソースライセンス";
 "about_oss_help" = "ライブラリごとのライセンス情報、URL、本文表示へ進みます";
 "oss_screen_title" = "オープンソースライセンス";

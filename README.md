@@ -67,6 +67,8 @@ make sideload
 - `trollstore`: App Group entitlement あり、Widget / Live Activity あり
 - `sideload`: App Group entitlement なし、Widget 拡張なし、Live Activity 無効
 
+各 variant では `Config/*.plist` / `Config/*.entitlements` だけでなく、`Sources/BeastLocatorShared/AppVariantConfig.swift` も staging 側で生成し直します。これによりサイドロード版では、ホスト実行環境でも Widget / App Group / Live Activity を誤って再有効化しにくい構成にしています。
+
 従来どおり単体で `xtool dev build --ipa` を叩くと、追跡対象の `xtool.yml` と `Config/App.entitlements` をそのまま使うため、実質的には TrollStore 向けに近い構成になります
 
 ## クレジット
@@ -76,9 +78,7 @@ make sideload
 
 ## ライセンス
 
-とりあえずMIT Licenseにしています  
-なので、基本的に自由にいじくってもらってOKです
-
+そんなもんはないです
 ## スクリーンショット
 
 iOS版のスクリーンショットは準備中です

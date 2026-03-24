@@ -73,6 +73,10 @@
 "experimental_language_toggle" = "Use non-Japanese languages";
 "experimental_language_toggle_help" = "Currently supports Simplified Chinese and English.";
 "experimental_language_open_settings" = "Go to Language Settings";
+"experimental_compass_title" = "Compass";
+"experimental_compass_help" = "Settings related to direction display";
+"experimental_compass_smoothing_toggle" = "Smooth Yajuu Senpai's movements";
+"experimental_compass_smoothing_toggle_help" = "Enabling this makes Yajuu Senpai's movements slightly smoother.";
 "back" = "Back";
 "about_section_title" = "About This App";
 "about_section_help" = "View app information and OSS licenses";
@@ -112,7 +116,8 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "Update Info";
 "about_update_latest_format" = "Current Version: %@ (%d)";
-"about_update_notes" = "Latest Updates:\n• First pre-release\n• Removed unused features\n• Added Welcome page\n• Other bug fixes";
+"about_update_notes" = "Latest Updates:\n• Fixed an issue where the app would crash when compass values were invalid.\n• Fixed a bug where the location permission dialog could duplicate repeatedly.\n• Added an Easter egg to the App Info screen.\n• Other bug fixes.";
+"about_easter_egg_title" = "Easter Egg";
 "about_oss_title" = "Open Source Licenses";
 "about_oss_help" = "View licenses, URLs, and texts for each library";
 "oss_screen_title" = "Open Source Licenses";

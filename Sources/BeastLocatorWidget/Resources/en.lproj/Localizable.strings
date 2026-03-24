@@ -99,7 +99,7 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "Update Info";
 "about_update_latest_format" = "Current Version: %@ (%d)";
-"about_update_notes" = "Latest Updates:\n• First pre-release\n• Removed unused features\n• Added Welcome page\n• Other bug fixes";
+"about_update_notes" = "Latest Updates:\n• Fixed an issue where the app would crash when compass values were invalid.\n• Fixed a bug where the location permission dialog could duplicate repeatedly.\n• Added an Easter egg to the App Info screen.\n• Other bug fixes.";
 "about_oss_title" = "Open Source Licenses";
 "about_oss_help" = "View licenses, URLs, and texts for each library";
 "oss_screen_title" = "Open Source Licenses";

@@ -34,6 +34,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     @Published var backgroundLocationUpdateEnabled: Bool
     @Published var widgetBearingMode: WidgetBearingMode
     @Published var compassSensorMode: CompassSensorMode
+    @Published var compassSmoothingEnabled: Bool
     @Published var arrivalSoundEnabled: Bool
     @Published var distance114514SoundEnabled: Bool
     @Published var distanceIntervalSoundEnabled: Bool
@@ -61,6 +62,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     private var backgroundGuideShown = false
     private var stableBuildTapCount = 0
     private var lastWidgetReloadDate = Date.distantPast
+    private var hasHeadingSample: Bool
 
     init(
         store: SharedStore = .shared,
@@ -74,7 +76,11 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         self.notificationCoordinator = notificationCoordinator
         self.audioCoordinator = audioCoordinator
         self.currentLocation = store.lastKnownLocation
-        self.currentHeading = store.lastKnownHeading ?? 0
+        self.currentHeading = store.lastKnownHeading.flatMap { heading in
+            guard heading.isFinite else { return nil }
+            let normalized = GeoMath.normalizeTo360(heading)
+            return normalized.isFinite ? normalized : nil
+        } ?? 0
         self.currentDestination = store.currentDestination
         self.destinationAnswered = store.destinationAnswered
         self.arrivalRearmRequired = store.arrivalRearmRequired
@@ -88,6 +94,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         self.backgroundLocationUpdateEnabled = store.backgroundLocationUpdateEnabled
         self.widgetBearingMode = store.widgetBearingMode
         self.compassSensorMode = store.compassSensorMode
+        self.compassSmoothingEnabled = store.compassSmoothingEnabled
         self.arrivalSoundEnabled = store.arrivalSoundEnabled
         self.distance114514SoundEnabled = store.distance114514SoundEnabled
         self.distanceIntervalSoundEnabled = store.distanceIntervalSoundEnabled
@@ -95,6 +102,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         self.debugMenuVisible = store.debugMenuVisible
         self.stableDebugMenuUnlockEnabled = store.stableDebugMenuUnlockEnabled
         self.nonJapaneseLanguageEnabled = store.nonJapaneseLanguageEnabled
+        self.hasHeadingSample = store.lastKnownHeading?.isFinite == true
         super.init()
         self.locationCoordinator.delegate = self
     }
@@ -121,23 +129,19 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     var displayedVersion: String {
-        AppBuildInfo.displayedVersion(from: AppRuntime.bundle)
+        AppBuildInfo.displayedVersion()
     }
 
     var revisionID: String {
-        AppBuildInfo.revisionID(from: AppRuntime.bundle)
+        AppBuildInfo.revisionID()
     }
 
     var buildNumber: String {
-        AppBuildInfo.buildNumber(from: AppRuntime.bundle)
+        AppBuildInfo.buildNumber()
     }
 
     var isStableChannel: Bool {
-        let version = displayedVersion
-        if let hyphen = version.lastIndex(of: "-") {
-            return version[version.index(after: hyphen)...].trimmingCharacters(in: CharacterSet(charactersIn: "() ")).caseInsensitiveCompare("Stable") == .orderedSame
-        }
-        return false
+        splitVersionAndChannel().1.caseInsensitiveCompare("Stable") == .orderedSame
     }
 
     var canAccessDebugToggle: Bool {
@@ -162,7 +166,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     var backgroundLocationUpdateActive: Bool {
-        backgroundLocationUpdateEnabled || isBackgroundToggleLocked
+        AppRuntime.supportsBackgroundLocation && (backgroundLocationUpdateEnabled || isBackgroundToggleLocked)
     }
 
     var displayDistanceText: String {
@@ -208,12 +212,12 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
 
     var currentDistanceMeters: Double? {
         guard let currentLocation else { return nil }
-        return GeoMath.distanceMeters(from: currentLocation, to: currentDestination)
+        return GeoMath.safeDistanceMeters(from: currentLocation, to: currentDestination)
     }
 
     var absoluteBearing: Double? {
         guard let currentLocation else { return nil }
-        return GeoMath.bearingDegrees(from: currentLocation, to: currentDestination)
+        return GeoMath.safeBearingDegrees(from: currentLocation, to: currentDestination)
     }
 
     var arrivalTitle: String {
@@ -281,11 +285,11 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     var supportsWidgets: Bool {
-        AppRuntime.supportsWidgets
+        AppRuntime.supportsWidgets && !AppRuntime.isHostedByAnotherApp
     }
 
     var supportsLiveActivities: Bool {
-        AppRuntime.supportsLiveActivities
+        AppRuntime.supportsLiveActivities && !AppRuntime.isHostedByAnotherApp
     }
 
     private var authorizationStatus: CLAuthorizationStatus {
@@ -398,6 +402,11 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         compassSensorMode = mode
         store.compassSensorMode = mode
         configureRuntime()
+    }
+
+    func setCompassSmoothingEnabled(_ enabled: Bool) {
+        compassSmoothingEnabled = enabled
+        store.compassSmoothingEnabled = enabled
     }
 
     func setArrivalSoundEnabled(_ enabled: Bool) {
@@ -550,6 +559,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         store.clearDebugDistanceOverride()
         currentLocation = nil
         previousDistanceMeters = nil
+        hasHeadingSample = store.lastKnownHeading?.isFinite == true
         configureRuntime()
         forceWidgetReload()
         showToast(text("debug_reset_distance_done"))
@@ -570,10 +580,12 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
 
     func locationCoordinator(_ coordinator: LocationCoordinator, didUpdateLocation location: CLLocation) {
         guard !store.debugDistanceOverrideEnabled else { return }
+        let coordinate = location.coordinate
+        guard coordinate.latitude.isFinite, coordinate.longitude.isFinite else { return }
         locationTimedOut = false
         locationStartFailed = false
         cancelLocationTimeout()
-        let destination = DestinationCoordinate(lat: location.coordinate.latitude, lng: location.coordinate.longitude)
+        let destination = DestinationCoordinate(lat: coordinate.latitude, lng: coordinate.longitude)
         currentLocation = destination
         currentDestination = store.currentDestination
         _ = store.setLastKnownLocationFromSystem(destination)
@@ -582,9 +594,12 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     func locationCoordinator(_ coordinator: LocationCoordinator, didUpdateHeading heading: Double) {
-        currentHeading = heading
+        guard let normalizedHeading = sanitizeHeading(heading) else { return }
+        let resolvedHeading = applyCompassSmoothing(to: normalizedHeading)
+        currentHeading = resolvedHeading
+        hasHeadingSample = true
         if !store.debugDistanceOverrideEnabled {
-            store.lastKnownHeading = heading
+            store.lastKnownHeading = resolvedHeading
         }
         objectWillChange.send()
     }
@@ -665,7 +680,9 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
                         self?.activeAlert = nil
                     }
                 )
-            } else if backgroundLocationUpdateActive && authorizationStatus != .authorizedAlways && !backgroundGuideShown {
+            } else if backgroundLocationUpdateActive
+                        && authorizationStatus != .authorizedAlways
+                        && !backgroundGuideShown {
                 backgroundGuideShown = true
                 store.backgroundPermissionGuideShown = true
                 activeAlert = AppAlertState(
@@ -935,7 +952,34 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
                 return (core, channel)
             }
         }
+        if let dot = version.lastIndex(of: ".") {
+            let rawChannel = String(version[version.index(after: dot)...]).trimmingCharacters(in: .whitespacesAndNewlines)
+            let hasChannelHint = rawChannel.contains { $0.isLetter } || rawChannel.hasPrefix("(") || rawChannel.hasSuffix(")")
+            if hasChannelHint {
+                let core = String(version[..<dot]).trimmingCharacters(in: CharacterSet(charactersIn: ". "))
+                let channel = rawChannel.trimmingCharacters(in: CharacterSet(charactersIn: "() "))
+                if !core.isEmpty, !channel.isEmpty {
+                    return (core, channel)
+                }
+            }
+        }
         return (version, "unknown")
+    }
+
+    private func sanitizeHeading(_ heading: Double) -> Double? {
+        guard heading.isFinite else { return nil }
+        let normalized = GeoMath.normalizeTo360(heading)
+        return normalized.isFinite ? normalized : nil
+    }
+
+    private func applyCompassSmoothing(to heading: Double) -> Double {
+        guard compassSmoothingEnabled, hasHeadingSample, currentHeading.isFinite else {
+            return heading
+        }
+        let delta = GeoMath.normalizeSignedRotation(heading - currentHeading)
+        guard delta.isFinite else { return heading }
+        let smoothed = GeoMath.normalizeTo360(currentHeading + (delta * 0.25))
+        return smoothed.isFinite ? smoothed : heading
     }
 
     private func resolveChannelLabelKey() -> String {

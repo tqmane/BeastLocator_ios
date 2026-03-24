@@ -99,7 +99,7 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "更新情報";
 "about_update_latest_format" = "現在のバージョン: %@ (%d)";
-"about_update_notes" = "最新の更新内容:\n• 最初のプレリリース\n• 未使用の機能を削除\n• ウェルカムページを追加\n• その他のバグ修正";
+"about_update_notes" = "最新の更新内容:\n• コンパスの値がおかしい場合にクラッシュする問題を修正\n• 位置情報の許可を求めるダイアログが無限に増殖できてしまう問題を修正\n• アプリ情報画面にイースターエッグを追加\n• その他のバグ修正";
 "about_oss_title" = "オープンソースライセンス";
 "about_oss_help" = "ライブラリごとのライセンス情報、URL、本文表示へ進みます";
 "oss_screen_title" = "オープンソースライセンス";

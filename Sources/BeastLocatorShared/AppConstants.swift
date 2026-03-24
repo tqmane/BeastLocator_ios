@@ -14,10 +14,10 @@ public enum AppConstants {
     public static let maximumMeterSetting = 5000
     public static let defaultAppGroupID = "group.jp.linkserver.beastlocatorios"
     public static var appGroupID: String? { AppRuntime.configuredAppGroupID }
-    public static let displayedVersion = "0.9.0-Beta"
-    public static let shortVersion = "0.9.0"
-    public static let buildNumber = "202603241"
-    public static let revisionID = "260324_000001"
+    public static let displayedVersion = AppVariantConfig.versionLabel
+    public static let shortVersion = AppVariantConfig.shortVersion
+    public static let buildNumber = AppVariantConfig.buildNumber
+    public static let revisionID = AppVariantConfig.revisionID
     public static let widgetSmallKind = "BeastLocatorSmallWidget"
     public static let widgetMediumKind = "BeastLocatorMediumWidget"
 }

@@ -376,6 +376,24 @@ struct ExperimentalSettingsScreen: View {
 
                     SectionCard {
                         VStack(alignment: .leading, spacing: 12) {
+                            SectionTitle(text: model.text("experimental_compass_title"))
+                            Text(model.text("experimental_compass_help"))
+                                .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
+                                .font(.system(size: 12))
+
+                            ToggleRow(
+                                title: model.text("experimental_compass_smoothing_toggle"),
+                                help: model.text("experimental_compass_smoothing_toggle_help"),
+                                isOn: Binding(
+                                    get: { model.compassSmoothingEnabled },
+                                    set: { model.setCompassSmoothingEnabled($0) }
+                                )
+                            )
+                        }
+                    }
+
+                    SectionCard {
+                        VStack(alignment: .leading, spacing: 12) {
                             SectionTitle(text: model.text("sound_settings_title"))
                             Text(model.text("sound_settings_help"))
                                 .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
@@ -449,6 +467,7 @@ struct AboutScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
     @State private var showingVersionDetails = false
+    @State private var showingEasterEgg = false
 
     var body: some View {
         ZStack {
@@ -465,6 +484,9 @@ struct AboutScreen: View {
                                 .scaledToFit()
                                 .frame(width: 64, height: 64)
                                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .onLongPressGesture {
+                                    showingEasterEgg = true
+                                }
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(model.text("app_name"))
@@ -606,6 +628,9 @@ struct AboutScreen: View {
         .sheet(isPresented: $showingVersionDetails) {
             VersionDetailsSheet(model: model)
         }
+        .sheet(isPresented: $showingEasterEgg) {
+            EasterEggSheet(model: model)
+        }
     }
 }
 
@@ -732,6 +757,43 @@ private struct VersionDetailsSheet: View {
 
     private var buildNumberLine: String {
         "\(model.text("debug_revision_title")): \(model.revisionID)"
+    }
+}
+
+private struct EasterEggSheet: View {
+    @ObservedObject var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                AppTheme.backgroundGradient(for: colorScheme)
+                    .ignoresSafeArea()
+
+                VStack(spacing: 16) {
+                    Text(model.text("about_easter_egg_title"))
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(AppTheme.onSurface(for: colorScheme))
+
+                    AppResourceImage(name: "annyui")
+                        .scaledToFit()
+                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .stroke(AppTheme.outline(for: colorScheme), lineWidth: 1)
+                        )
+                }
+                .padding(24)
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(cancelTitle(for: model)) {
+                        dismiss()
+                    }
+                }
+            }
+        }
     }
 }
 

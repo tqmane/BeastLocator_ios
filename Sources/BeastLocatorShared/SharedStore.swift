@@ -116,6 +116,11 @@ public final class SharedStore: @unchecked Sendable {
         set { defaults.set(newValue.rawValue, forKey: Keys.compassSensorMode) }
     }
 
+    public var compassSmoothingEnabled: Bool {
+        get { defaults.bool(forKey: Keys.compassSmoothingEnabled) }
+        set { defaults.set(newValue, forKey: Keys.compassSmoothingEnabled) }
+    }
+
     public var landOnlyDestinationEnabled: Bool {
         get { defaults.bool(forKey: Keys.landOnlyDestinationEnabled) }
         set { defaults.set(newValue, forKey: Keys.landOnlyDestinationEnabled) }
@@ -284,6 +289,7 @@ public final class SharedStore: @unchecked Sendable {
         static let backgroundLocationUpdateEnabled = "widget_background_update_enabled"
         static let widgetBearingMode = "widget_bearing_mode"
         static let compassSensorMode = "compass_sensor_mode"
+        static let compassSmoothingEnabled = "compass_smoothing_enabled"
         static let landOnlyDestinationEnabled = "land_only_destination_enabled"
         static let distanceMaskButtonVisible = "distance_mask_button_visible"
         static let manualDistanceMaskEnabled = "manual_distance_mask_enabled"
