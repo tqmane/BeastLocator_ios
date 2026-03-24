@@ -10,9 +10,12 @@ public enum AppConstants {
     public static let distance114514EnterThresholdMeters = distance114514Meters + distanceMatchToleranceMeters
     public static let defaultLiveUpdateStartDistanceMeters = 300
     public static let defaultDistanceIntervalMeters = 1000
-    public static let minimumMeterSetting = 200
+    public static let minimumLiveUpdateStartDistanceMeters = 200
+    public static let minimumDistanceIntervalSoundMeters = 100
     public static let maximumMeterSetting = 5000
     public static let defaultAppGroupID = "group.jp.linkserver.beastlocatorios"
+    public static let widgetReloadIntervalNearDestinationSeconds: TimeInterval = 10
+    public static let widgetReloadIntervalDefaultSeconds: TimeInterval = 10 * 60
     public static var appGroupID: String? { AppRuntime.configuredAppGroupID }
     public static let displayedVersion = AppVariantConfig.versionLabel
     public static let shortVersion = AppVariantConfig.shortVersion

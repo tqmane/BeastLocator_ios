@@ -34,16 +34,24 @@ ROOT_DIR="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 STAGE_DIR="$ROOT_DIR/.build/variants/$variant/workspace"
 OUTPUT_DIR="$ROOT_DIR/xtool"
 STAGE_OUTPUT_DIR="$STAGE_DIR/xtool"
-BUNDLE_ID="jp.linkserver.beastlocatorios"
-WIDGET_BUNDLE_ID="$BUNDLE_ID.widget"
+BASE_BUNDLE_ID="jp.linkserver.beastlocatorios"
+SIDELOAD_BUNDLE_ID="$BASE_BUNDLE_ID.sideload"
+BASE_DISPLAY_NAME="BeastLocator"
+SIDELOAD_DISPLAY_NAME="BeastLocator SL"
+APP_GROUP_ID="group.jp.linkserver.beastlocatorios"
 
 copy_workspace() {
+    rm -rf "$STAGE_DIR"
     mkdir -p "$STAGE_DIR"
     rsync -a --delete \
-        "$ROOT_DIR/Package.swift" \
-        "$ROOT_DIR/Sources" \
-        "$ROOT_DIR/Config" \
-        "$STAGE_DIR/"
+        --exclude '.build' \
+        --exclude '.git' \
+        --exclude 'xtool' \
+        --exclude 'tools' \
+        --exclude 'Makefile' \
+        --exclude 'README.md' \
+        --exclude '.gitignore' \
+        "$ROOT_DIR/" "$STAGE_DIR/"
 }
 
 set_plist_string() {
@@ -58,6 +66,12 @@ set_plist_bool() {
     key="$2"
     value="$3"
     plutil -replace "$key" -bool "$value" "$plist_path"
+}
+
+remove_plist_key() {
+    plist_path="$1"
+    key="$2"
+    plutil -remove "$key" "$plist_path" >/dev/null 2>&1 || true
 }
 
 write_empty_entitlements() {
@@ -85,6 +99,39 @@ write_app_group_entitlements() {
     </array>
 </dict>
 </plist>
+EOF
+}
+
+write_sideload_package_swift() {
+    package_path="$1"
+    cat > "$package_path" <<'EOF'
+// swift-tools-version: 6.0
+
+import PackageDescription
+
+let package = Package(
+    name: "BeastLocator",
+    defaultLocalization: "ja",
+    platforms: [
+        .iOS("16.4"),
+    ],
+    products: [
+        .library(
+            name: "BeastLocator",
+            targets: ["BeastLocator"]
+        ),
+    ],
+    targets: [
+        .target(
+            name: "BeastLocatorShared"
+        ),
+        .target(
+            name: "BeastLocator",
+            dependencies: ["BeastLocatorShared"],
+            resources: [.process("Resources")]
+        ),
+    ]
+)
 EOF
 }
 
@@ -170,18 +217,20 @@ PY
 
 write_xtool_config() {
     config_path="$1"
+    bundle_id="$2"
+    widget_bundle_id="$3"
     case "$variant" in
         trollstore)
             cat > "$config_path" <<EOF
 version: 1
-bundleID: $BUNDLE_ID
+bundleID: $bundle_id
 product: BeastLocator
 infoPath: Config/App-Info.plist
 entitlementsPath: Config/App.entitlements
 iconPath: Config/AppIcon.png
 extensions:
   - product: BeastLocatorWidget
-    bundleID: $WIDGET_BUNDLE_ID
+    bundleID: $widget_bundle_id
     infoPath: Config/BeastLocatorWidget-Info.plist
     entitlementsPath: Config/BeastLocatorWidget.entitlements
 EOF
@@ -189,7 +238,7 @@ EOF
         sideload)
             cat > "$config_path" <<EOF
 version: 1
-bundleID: $BUNDLE_ID
+bundleID: $bundle_id
 product: BeastLocator
 infoPath: Config/App-Info.plist
 entitlementsPath: Config/App.entitlements
@@ -197,6 +246,83 @@ iconPath: Config/AppIcon.png
 EOF
             ;;
     esac
+}
+
+validate_variant_workspace() {
+    python3 - "$variant" "$STAGE_DIR" "$BASE_BUNDLE_ID" "$SIDELOAD_BUNDLE_ID" "$BASE_DISPLAY_NAME" "$SIDELOAD_DISPLAY_NAME" <<'PY'
+import plistlib
+import sys
+from pathlib import Path
+
+variant, stage_dir, base_bundle_id, sideload_bundle_id, base_display_name, sideload_display_name = sys.argv[1:7]
+stage = Path(stage_dir)
+
+app_info = plistlib.load((stage / "Config" / "App-Info.plist").open("rb"))
+app_entitlements = plistlib.load((stage / "Config" / "App.entitlements").open("rb"))
+package_swift = (stage / "Package.swift").read_text(encoding="utf-8")
+xtool_config = (stage / "xtool.yml").read_text(encoding="utf-8")
+widget_source_exists = (stage / "Sources" / "BeastLocatorWidget").exists()
+widget_info_exists = (stage / "Config" / "BeastLocatorWidget-Info.plist").exists()
+widget_entitlements_exists = (stage / "Config" / "BeastLocatorWidget.entitlements").exists()
+
+errors = []
+
+def xtool_bundle_id(text):
+    for line in text.splitlines():
+        if line.startswith("bundleID: "):
+            return line.split(": ", 1)[1].strip()
+    return None
+
+bundle_id = xtool_bundle_id(xtool_config)
+display_name = app_info.get("CFBundleDisplayName")
+app_group_id = app_info.get("BeastLocatorAppGroupID")
+supports_widgets = bool(app_info.get("BeastLocatorSupportsWidgets", False))
+supports_live_activities = bool(app_info.get("NSSupportsLiveActivities", False))
+has_extensions = "extensions:" in xtool_config
+mentions_widget_target = "BeastLocatorWidget" in package_swift
+
+if variant == "trollstore":
+    if bundle_id != base_bundle_id:
+        errors.append(f"trollstore bundleID must be {base_bundle_id}, got {bundle_id!r}")
+    if display_name != base_display_name:
+        errors.append(f"trollstore display name must be {base_display_name!r}, got {display_name!r}")
+    if app_group_id != "group.jp.linkserver.beastlocatorios":
+        errors.append(f"trollstore app group must be preserved, got {app_group_id!r}")
+    if not supports_widgets:
+        errors.append("trollstore must keep BeastLocatorSupportsWidgets=true")
+    if not supports_live_activities:
+        errors.append("trollstore must keep NSSupportsLiveActivities=true")
+    if not app_entitlements:
+        errors.append("trollstore entitlements must not be empty")
+    if not has_extensions:
+        errors.append("trollstore xtool.yml must keep extensions")
+    if not mentions_widget_target or not widget_source_exists:
+        errors.append("trollstore package must keep BeastLocatorWidget target")
+    if not widget_info_exists or not widget_entitlements_exists:
+        errors.append("trollstore widget config files must exist")
+else:
+    if bundle_id != sideload_bundle_id:
+        errors.append(f"sideload bundleID must be {sideload_bundle_id}, got {bundle_id!r}")
+    if display_name != sideload_display_name:
+        errors.append(f"sideload display name must be {sideload_display_name!r}, got {display_name!r}")
+    if app_group_id not in (None, ""):
+        errors.append(f"sideload app group must be removed, got {app_group_id!r}")
+    if supports_widgets:
+        errors.append("sideload must disable BeastLocatorSupportsWidgets")
+    if supports_live_activities:
+        errors.append("sideload must disable NSSupportsLiveActivities")
+    if app_entitlements:
+        errors.append("sideload entitlements must be empty")
+    if has_extensions:
+        errors.append("sideload xtool.yml must not declare extensions")
+    if mentions_widget_target or widget_source_exists:
+        errors.append("sideload package must not include BeastLocatorWidget target/source")
+    if widget_info_exists or widget_entitlements_exists:
+        errors.append("sideload widget config files must be removed")
+
+if errors:
+    raise SystemExit("\n".join(errors))
+PY
 }
 
 prepare_variant() {
@@ -207,29 +333,38 @@ prepare_variant() {
     widget_info_path="$STAGE_DIR/Config/BeastLocatorWidget-Info.plist"
     widget_entitlements_path="$STAGE_DIR/Config/BeastLocatorWidget.entitlements"
     variant_config_path="$STAGE_DIR/Sources/BeastLocatorShared/AppVariantConfig.swift"
-    app_group_id="group.jp.linkserver.beastlocatorios"
+    bundle_id="$BASE_BUNDLE_ID"
+    widget_bundle_id="$BASE_BUNDLE_ID.widget"
+    display_name="$BASE_DISPLAY_NAME"
 
     case "$variant" in
         trollstore)
-            set_plist_string "$app_info_path" BeastLocatorAppGroupID "$app_group_id"
+            set_plist_string "$app_info_path" CFBundleDisplayName "$display_name"
+            set_plist_string "$app_info_path" BeastLocatorAppGroupID "$APP_GROUP_ID"
             set_plist_bool "$app_info_path" BeastLocatorSupportsWidgets YES
             set_plist_bool "$app_info_path" NSSupportsLiveActivities YES
-            set_plist_string "$widget_info_path" BeastLocatorAppGroupID "$app_group_id"
+            set_plist_string "$widget_info_path" BeastLocatorAppGroupID "$APP_GROUP_ID"
             set_plist_bool "$widget_info_path" NSSupportsLiveActivities YES
-            write_app_group_entitlements "$app_entitlements_path" "$app_group_id"
-            write_app_group_entitlements "$widget_entitlements_path" "$app_group_id"
+            write_app_group_entitlements "$app_entitlements_path" "$APP_GROUP_ID"
+            write_app_group_entitlements "$widget_entitlements_path" "$APP_GROUP_ID"
             ;;
         sideload)
-            set_plist_string "$app_info_path" BeastLocatorAppGroupID ""
+            bundle_id="$SIDELOAD_BUNDLE_ID"
+            display_name="$SIDELOAD_DISPLAY_NAME"
+            set_plist_string "$app_info_path" CFBundleDisplayName "$display_name"
+            remove_plist_key "$app_info_path" BeastLocatorAppGroupID
             set_plist_bool "$app_info_path" BeastLocatorSupportsWidgets NO
             set_plist_bool "$app_info_path" NSSupportsLiveActivities NO
             write_empty_entitlements "$app_entitlements_path"
             rm -f "$widget_info_path" "$widget_entitlements_path"
+            write_sideload_package_swift "$STAGE_DIR/Package.swift"
+            rm -rf "$STAGE_DIR/Sources/BeastLocatorWidget"
             ;;
     esac
 
-    write_variant_config "$variant_config_path" "$app_info_path" "$BUNDLE_ID"
-    write_xtool_config "$STAGE_DIR/xtool.yml"
+    write_variant_config "$variant_config_path" "$app_info_path" "$bundle_id"
+    write_xtool_config "$STAGE_DIR/xtool.yml" "$bundle_id" "$widget_bundle_id"
+    validate_variant_workspace
     mkdir -p "$OUTPUT_DIR"
 }
 

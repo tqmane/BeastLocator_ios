@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import WidgetKit
 import BeastLocatorShared
-#if canImport(ActivityKit)
+#if ENABLE_ACTIVITY_KIT
 import ActivityKit
 #endif
 
@@ -61,7 +61,7 @@ private struct Provider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WidgetEntry>) -> Void) {
         let entry = WidgetEntry(date: .now, snapshot: SharedStore.shared.makeWidgetSnapshot())
-        completion(Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(5 * 60))))
+        completion(Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(AppConstants.widgetReloadIntervalDefaultSeconds))))
     }
 }
 
@@ -212,7 +212,7 @@ private struct WidgetContentView: View {
     }
 }
 
-#if canImport(ActivityKit)
+#if ENABLE_ACTIVITY_KIT
 @available(iOS 16.1, *)
 struct BeastLocatorLiveActivity: Widget {
     var body: some WidgetConfiguration {

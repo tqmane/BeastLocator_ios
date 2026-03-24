@@ -43,7 +43,7 @@
 "distance_interval_sound_toggle" = "一定間隔ごとに咆哮を再生";
 "distance_interval_sound_toggle_help" = "目的地まで一定の距離近づくたびに野獣の咆哮を再生します\n⚠️この音声は一時停止できないため、公共の場で鳴らないよう注意してください";
 "distance_interval_sound_distance_title" = "再生する間隔";
-"distance_interval_sound_distance_help" = "200m〜5kmの範囲で設定できます";
+"distance_interval_sound_distance_help" = "100m〜5kmの範囲で設定できます";
 "distance_interval_sound_distance_value_m" = "%d m";
 "distance_interval_sound_distance_value_km" = "%.1f km";
 "distance_mask_button_content_description_on" = "距離表示の丸めをオフにする";
@@ -99,7 +99,7 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "更新情報";
 "about_update_latest_format" = "現在のバージョン: %@ (%d)";
-"about_update_notes" = "最新の更新内容:\n• コンパスの値がおかしい場合にクラッシュする問題を修正\n• 位置情報の許可を求めるダイアログが無限に増殖できてしまう問題を修正\n• アプリ情報画面にイースターエッグを追加\n• その他のバグ修正";
+"about_update_notes" = "最新の更新内容:\n• 野獣先輩の動きを滑らかにする処理を改善\n• 不必要に短くなっていたウィジェットの更新間隔を改善\n• 一定間隔ごとに咆哮を再生する機能を、100m〜5kmの範囲で使用できるように変更\n• その他のバグ修正";
 "about_oss_title" = "オープンソースライセンス";
 "about_oss_help" = "ライブラリごとのライセンス情報、URL、本文表示へ進みます";
 "oss_screen_title" = "オープンソースライセンス";

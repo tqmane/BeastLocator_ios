@@ -43,7 +43,7 @@
 "distance_interval_sound_toggle" = "Play Roar at Regular Intervals";
 "distance_interval_sound_toggle_help" = "Plays a roar sound every time you get closer to the destination by a set interval.\n⚠️ Note: This audio cannot be paused; use caution in public.";
 "distance_interval_sound_distance_title" = "Playback Interval";
-"distance_interval_sound_distance_help" = "Can be set between 200m and 5km.";
+"distance_interval_sound_distance_help" = "Can be set between 100m and 5km.";
 "distance_interval_sound_distance_value_m" = "%d m";
 "distance_interval_sound_distance_value_km" = "%.1f km";
 "distance_mask_button_content_description_on" = "Turn off distance masking";
@@ -116,7 +116,7 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "Update Info";
 "about_update_latest_format" = "Current Version: %@ (%d)";
-"about_update_notes" = "Latest Updates:\n• Fixed an issue where the app would crash when compass values were invalid.\n• Fixed a bug where the location permission dialog could duplicate repeatedly.\n• Added an Easter egg to the App Info screen.\n• Other bug fixes.";
+"about_update_notes" = "Latest Updates:\n• Improved the smoothing process for Yajuu Senpai's movements.\n• Improved the widget update interval, which had become unnecessarily short.\n• Changed the periodic roar feature so it can be used within a range of 100m to 5km.\n• Other bug fixes.";
 "about_easter_egg_title" = "Easter Egg";
 "about_oss_title" = "Open Source Licenses";
 "about_oss_help" = "View licenses, URLs, and texts for each library";

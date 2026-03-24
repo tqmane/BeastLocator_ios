@@ -7,10 +7,10 @@ public enum AppVariantConfig {
     public static let bundleIdentifier = "jp.linkserver.beastlocatorios"
     public static let displayName = "BeastLocator"
     public static let bundleName = "BeastLocator"
-    public static let shortVersion = "0.9.1"
-    public static let buildNumber = "202603242"
-    public static let versionLabel = "0.9.1-Beta"
-    public static let revisionID = "260324_000002"
+    public static let shortVersion = "0.9.2"
+    public static let buildNumber = "202603243"
+    public static let versionLabel = "0.9.2-Beta"
+    public static let revisionID = "260324_000003"
     public static let appGroupID: String? = "group.jp.linkserver.beastlocatorios"
     public static let supportsWidgets = true
     public static let supportsLiveActivities = true

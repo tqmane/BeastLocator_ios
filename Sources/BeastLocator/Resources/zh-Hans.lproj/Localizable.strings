@@ -43,7 +43,7 @@
 "distance_interval_sound_toggle" = "定距播放“咆哮”声音";
 "distance_interval_sound_toggle_help" = "每靠近目的地固定距离时播放“野兽咆哮”。\n⚠️ 注意：此声音无法暂停，请注意不要在公共场合脱出。";
 "distance_interval_sound_distance_title" = "播放间隔";
-"distance_interval_sound_distance_help" = "设置范围为 200m 至 5km。";
+"distance_interval_sound_distance_help" = "设置范围为 100m 至 5km。";
 "distance_interval_sound_distance_value_m" = "%d m";
 "distance_interval_sound_distance_value_km" = "%.1f km";
 "distance_mask_button_content_description_on" = "关闭距离模糊";
@@ -116,7 +116,7 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "更新信息";
 "about_update_latest_format" = "当前版本: %@ (%d)";
-"about_update_notes" = "最新更新内容：\n• 修复了指南针数值异常时导致程序崩溃的问题\n• 修复了位置权限请求对话框可以重复弹出的问题\n• 在“关于本应用”界面添加了彩蛋\n• 其他缺陷修复";
+"about_update_notes" = "最新更新内容：\n• 优化了野兽先辈动作的平滑处理\n• 改进了此前过短的小部件更新间隔\n• 将定期播放咆哮的功能范围更改为 100m 至 5km 内可用\n• 其他缺陷修复";
 "about_easter_egg_title" = "彩蛋";
 "about_oss_title" = "开源许可";
 "about_oss_help" = "查看各库的许可信息、URL 及正文";

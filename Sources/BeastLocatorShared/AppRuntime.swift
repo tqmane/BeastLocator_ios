@@ -41,8 +41,8 @@ public enum AppRuntime {
         let mutableInfoDictionary = unsafeBitCast(infoDictionary, to: NSMutableDictionary.self)
         for (key, value) in forwardedInfoValues() {
             // Keep existing host values when they already exist so hosted launches
-            // do not clobber container-specific settings. This favors safety over
-            // forcing BeastLocator-specific background modes into another app.
+            // do not clobber container-specific settings or implicitly enable
+            // host capabilities such as background modes.
             guard !hasNonEmptyValue(mutableInfoDictionary[key]) else { continue }
             mutableInfoDictionary[key] = value
         }
@@ -90,16 +90,22 @@ public enum AppRuntime {
     }
 
     private static func arrayValue(forKey key: String, bundle: Bundle) -> [String] {
-        guard let values = bundle.object(forInfoDictionaryKey: key) as? [String] else { return [] }
-        return values
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
+        normalizedStringArray(bundle.object(forInfoDictionaryKey: key)) ?? []
     }
 
     private static func normalizedString(_ value: Any?) -> String? {
         guard let string = value as? String else { return nil }
         let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
+    }
+
+    private static func normalizedStringArray(_ value: Any?) -> [String]? {
+        guard let values = value as? [Any] else { return nil }
+        let normalized = values
+            .compactMap { $0 as? String }
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        return normalized
     }
 
     private static func hasNonEmptyValue(_ value: Any?) -> Bool {

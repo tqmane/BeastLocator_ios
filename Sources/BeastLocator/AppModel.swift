@@ -359,7 +359,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     func setLiveUpdateStartDistance(_ distance: Int) {
-        let clamped = min(max(distance, AppConstants.minimumMeterSetting), AppConstants.maximumMeterSetting)
+        let clamped = min(max(distance, AppConstants.minimumLiveUpdateStartDistanceMeters), AppConstants.maximumMeterSetting)
         liveUpdateStartDistanceMeters = clamped
         store.liveUpdateStartDistanceMeters = clamped
         processDistanceState(refreshWidgets: false)
@@ -431,7 +431,7 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     func setDistanceIntervalSoundMeters(_ distance: Int) {
-        let clamped = min(max(distance, AppConstants.minimumMeterSetting), AppConstants.maximumMeterSetting)
+        let clamped = min(max(distance, AppConstants.minimumDistanceIntervalSoundMeters), AppConstants.maximumMeterSetting)
         distanceIntervalSoundMeters = clamped
         store.distanceIntervalSoundMeters = clamped
     }
@@ -893,7 +893,10 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
 
     private func reloadWidgetsThrottled() {
         let now = Date()
-        guard now.timeIntervalSince(lastWidgetReloadDate) > 10 else { return }
+        let interval = shouldPrioritizeWidgetReloads
+            ? AppConstants.widgetReloadIntervalNearDestinationSeconds
+            : AppConstants.widgetReloadIntervalDefaultSeconds
+        guard now.timeIntervalSince(lastWidgetReloadDate) >= interval else { return }
         lastWidgetReloadDate = now
         notificationCoordinator.updateWidgets()
     }
@@ -978,8 +981,14 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         }
         let delta = GeoMath.normalizeSignedRotation(heading - currentHeading)
         guard delta.isFinite else { return heading }
-        let smoothed = GeoMath.normalizeTo360(currentHeading + (delta * 0.25))
+        let smoothingFactor = compassSensorMode == .rotationVector ? 0.15 : 0.10
+        let smoothed = GeoMath.normalizeTo360(currentHeading + (delta * smoothingFactor))
         return smoothed.isFinite ? smoothed : heading
+    }
+
+    private var shouldPrioritizeWidgetReloads: Bool {
+        guard liveUpdateEnabled, let currentDistanceMeters else { return false }
+        return currentDistanceMeters <= Double(liveUpdateStartDistanceMeters)
     }
 
     private func resolveChannelLabelKey() -> String {

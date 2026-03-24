@@ -1,6 +1,6 @@
 import Foundation
 import CoreLocation
-#if canImport(ActivityKit)
+#if ENABLE_ACTIVITY_KIT
 import ActivityKit
 #endif
 
@@ -74,7 +74,7 @@ public struct WidgetSnapshot: Codable, Sendable {
     }
 }
 
-#if canImport(ActivityKit)
+#if ENABLE_ACTIVITY_KIT
 @available(iOS 16.1, *)
 public struct ApproachProgressAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {

@@ -39,37 +39,98 @@ Stableビルドでは隠し機能とする予定ですが、Beta では設定画
 
 ## ビルド方法
 
-Xcode を使わず、`xtool` で IPA を生成します
+Xcode を使わず、[xtool](https://xtool.sh) で IPA を生成します。
 
-### どの build を使うか
+### 前提条件
 
-- TrollStore 用: `make trollstore`
-- AltStore / SideStore / 通常証明書 / LiveContainer 用: `make sideload`
+| ツール | 用途 |
+|---|---|
+| `xtool` | IPA ビルド・署名 |
+| `python3` | AppVariantConfig.swift 生成（plistlib を使用） |
+| `rsync` | ステージングワークスペースへのコピー |
+| `plutil` | plist 書き換え |
+| `make` | ビルドコマンドの実行 |
 
-`sideload` 版は、通常のサイドロードで使えない App Group entitlement と Widget 拡張を落とした構成です。iOS 17 以降で「整合性を確認できませんでした」になりやすい構成を避けるため、通常署名ではこちらを使ってください
+`xtool` のインストールについては [公式サイト](https://xtool.sh) を参照してください。
 
-### コマンド
+### どのビルドを使うか
+
+| バリアント | 用途 |
+|---|---|
+| `trollstore` | TrollStore でインストールする場合 |
+| `sideload` | AltStore / SideStore / 通常証明書 / LiveContainer でインストールする場合 |
+
+`sideload` 版は、通常のサイドロードで使えない App Group entitlement と Widget 拡張を完全に除外した構成です。iOS 17 以降で「整合性を確認できませんでした」になる問題や LiveContainer でのクラッシュを回避します。
+
+### ビルドコマンド
 
 ```sh
+# TrollStore 用 IPA をビルド
 make trollstore
+
+# サイドロード用 IPA をビルド
 make sideload
 ```
 
-生成物は以下に出力されます
+生成された IPA は以下に出力されます:
 
 - `xtool/BeastLocator-trollstore.ipa`
 - `xtool/BeastLocator-sideload.ipa`
 
-内部的には `.build/variants/<variant>/workspace` に variant ごとの staging workspace を生成し、その中で `xtool dev build --ipa --configuration release` を実行します
+`sideload` 版は bundle ID を `jp.linkserver.beastlocatorios.sideload`、表示名を `BeastLocator SL` に切り替えて生成します。  
+そのため、TrollStore 版とサイドロード版を同じ端末へ共存インストールしやすくしています。
+
+### その他のコマンド
+
+```sh
+# ステージングワークスペースだけ生成（ビルドはしない）
+make prepare-trollstore
+make prepare-sideload
+
+# ステージングワークスペースを削除
+make clean-variants
+
+# ヘルプを表示
+make help
+```
+
+ステージングワークスペースは `.build/variants/<variant>/workspace` に生成されます。  
+`prepare-*` コマンドで中身を確認してから `make trollstore` / `make sideload` でビルドすることもできます。
+
+### オプション
+
+| 変数 | デフォルト | 説明 |
+|---|---|---|
+| `CONFIGURATION` | `release` | ビルド構成（`debug` / `release`） |
+| `XTOOL` | `xtool` | xtool バイナリのパスまたはコマンド名 |
+
+```sh
+# デバッグビルドの例
+make sideload CONFIGURATION=debug
+
+# xtool のパスを指定する例
+make trollstore XTOOL=/usr/local/bin/xtool
+```
 
 ### variant の違い
 
-- `trollstore`: App Group entitlement あり、Widget / Live Activity あり
-- `sideload`: App Group entitlement なし、Widget 拡張なし、Live Activity 無効
+| 項目 | `trollstore` | `sideload` |
+|---|---|---|
+| Bundle ID | `jp.linkserver.beastlocatorios` | `jp.linkserver.beastlocatorios.sideload` |
+| App Group entitlement | ✅ あり | ❌ なし |
+| Widget 拡張 | ✅ あり | ❌ なし（Package.swift・ソースごと除去） |
+| Live Activity | ✅ あり | ❌ なし |
+| UserDefaults | App Group 共有 | `.standard` フォールバック |
 
-各 variant では `Config/*.plist` / `Config/*.entitlements` だけでなく、`Sources/BeastLocatorShared/AppVariantConfig.swift` も staging 側で生成し直します。これによりサイドロード版では、ホスト実行環境でも Widget / App Group / Live Activity を誤って再有効化しにくい構成にしています。
+各 variant では `Config/*.plist` / `Config/*.entitlements` だけでなく、`Sources/BeastLocatorShared/AppVariantConfig.swift` と `Package.swift` もステージング側で生成し直します。サイドロード版では Widget / App Group / Live Activity を誤って再有効化しにくい構成にしています。
 
-従来どおり単体で `xtool dev build --ipa` を叩くと、追跡対象の `xtool.yml` と `Config/App.entitlements` をそのまま使うため、実質的には TrollStore 向けに近い構成になります
+### 直接ビルド（variant なし）
+
+```sh
+xtool dev build --ipa
+```
+
+従来どおり単体で `xtool dev build --ipa` を叩くと、リポジトリの `xtool.yml` と `Config/App.entitlements` をそのまま使うため、実質的には TrollStore 向けに近い構成になります。サイドロードで使う場合は必ず `make sideload` を使ってください。
 
 ## クレジット
 

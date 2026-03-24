@@ -180,7 +180,7 @@ struct SettingsScreen: View {
                                             get: { Double(model.liveUpdateStartDistanceMeters) },
                                             set: { model.setLiveUpdateStartDistance(Int($0.rounded())) }
                                         ),
-                                        in: Double(AppConstants.minimumMeterSetting)...Double(AppConstants.maximumMeterSetting),
+                                        in: Double(AppConstants.minimumLiveUpdateStartDistanceMeters)...Double(AppConstants.maximumMeterSetting),
                                         step: 100
                                     )
                                     .tint(AppTheme.primary(for: colorScheme))
@@ -446,7 +446,7 @@ struct ExperimentalSettingsScreen: View {
                                     get: { Double(model.distanceIntervalSoundMeters) },
                                     set: { model.setDistanceIntervalSoundMeters(Int($0.rounded())) }
                                 ),
-                                in: Double(AppConstants.minimumMeterSetting)...Double(AppConstants.maximumMeterSetting),
+                                in: Double(AppConstants.minimumDistanceIntervalSoundMeters)...Double(AppConstants.maximumMeterSetting),
                                 step: 100
                             )
                             .tint(AppTheme.primary(for: colorScheme))

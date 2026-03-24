@@ -78,10 +78,10 @@ public final class SharedStore: @unchecked Sendable {
     public var liveUpdateStartDistanceMeters: Int {
         get {
             let raw = defaults.object(forKey: Keys.liveUpdateStartDistanceMeters) as? Int ?? AppConstants.defaultLiveUpdateStartDistanceMeters
-            return raw.clamped(to: AppConstants.minimumMeterSetting...AppConstants.maximumMeterSetting)
+            return raw.clamped(to: AppConstants.minimumLiveUpdateStartDistanceMeters...AppConstants.maximumMeterSetting)
         }
         set {
-            defaults.set(newValue.clamped(to: AppConstants.minimumMeterSetting...AppConstants.maximumMeterSetting), forKey: Keys.liveUpdateStartDistanceMeters)
+            defaults.set(newValue.clamped(to: AppConstants.minimumLiveUpdateStartDistanceMeters...AppConstants.maximumMeterSetting), forKey: Keys.liveUpdateStartDistanceMeters)
         }
     }
 
@@ -117,7 +117,7 @@ public final class SharedStore: @unchecked Sendable {
     }
 
     public var compassSmoothingEnabled: Bool {
-        get { defaults.bool(forKey: Keys.compassSmoothingEnabled) }
+        get { defaults.object(forKey: Keys.compassSmoothingEnabled) as? Bool ?? true }
         set { defaults.set(newValue, forKey: Keys.compassSmoothingEnabled) }
     }
 
@@ -159,10 +159,10 @@ public final class SharedStore: @unchecked Sendable {
     public var distanceIntervalSoundMeters: Int {
         get {
             let raw = defaults.object(forKey: Keys.distanceIntervalSoundMeters) as? Int ?? AppConstants.defaultDistanceIntervalMeters
-            return raw.clamped(to: AppConstants.minimumMeterSetting...AppConstants.maximumMeterSetting)
+            return raw.clamped(to: AppConstants.minimumDistanceIntervalSoundMeters...AppConstants.maximumMeterSetting)
         }
         set {
-            defaults.set(newValue.clamped(to: AppConstants.minimumMeterSetting...AppConstants.maximumMeterSetting), forKey: Keys.distanceIntervalSoundMeters)
+            defaults.set(newValue.clamped(to: AppConstants.minimumDistanceIntervalSoundMeters...AppConstants.maximumMeterSetting), forKey: Keys.distanceIntervalSoundMeters)
         }
     }
 

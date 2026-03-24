@@ -1,8 +1,10 @@
 import Foundation
 import UserNotifications
+#if ENABLE_WIDGET_KIT
 import WidgetKit
+#endif
 import BeastLocatorShared
-#if canImport(ActivityKit)
+#if ENABLE_ACTIVITY_KIT
 import ActivityKit
 #endif
 
@@ -11,7 +13,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
     private let center = UNUserNotificationCenter.current()
     private let localizer = AppLocalizer(store: .shared)
 
-    #if canImport(ActivityKit)
+    #if ENABLE_ACTIVITY_KIT
     @available(iOS 16.1, *)
     private var currentActivity: Activity<ApproachProgressAttributes>? {
         Activity<ApproachProgressAttributes>.activities.first
@@ -41,12 +43,14 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
     }
 
     func updateWidgets() {
+        #if ENABLE_WIDGET_KIT
         guard AppRuntime.supportsWidgets, !AppRuntime.isHostedByAnotherApp else { return }
         WidgetCenter.shared.reloadAllTimelines()
+        #endif
     }
 
     func endApproachActivity() {
-        #if canImport(ActivityKit)
+        #if ENABLE_ACTIVITY_KIT
         if #available(iOS 16.1, *),
            AppRuntime.supportsLiveActivities,
            !AppRuntime.isHostedByAnotherApp {
@@ -60,7 +64,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
     }
 
     func updateApproachActivity(distanceMeters: Double, progressPercent: Int, destination: DestinationCoordinate, isArrived: Bool) {
-        #if canImport(ActivityKit)
+        #if ENABLE_ACTIVITY_KIT
         guard #available(iOS 16.1, *) else { return }
         guard AppRuntime.supportsLiveActivities else { return }
         guard !AppRuntime.isHostedByAnotherApp else { return }

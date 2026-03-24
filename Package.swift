@@ -20,17 +20,27 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "BeastLocatorShared"
+            name: "BeastLocatorShared",
+            swiftSettings: [
+                .define("ENABLE_ACTIVITY_KIT"),
+            ]
         ),
         .target(
             name: "BeastLocator",
             dependencies: ["BeastLocatorShared"],
-            resources: [.process("Resources")]
+            resources: [.process("Resources")],
+            swiftSettings: [
+                .define("ENABLE_ACTIVITY_KIT"),
+                .define("ENABLE_WIDGET_KIT"),
+            ]
         ),
         .target(
             name: "BeastLocatorWidget",
             dependencies: ["BeastLocatorShared"],
-            resources: [.process("Resources")]
+            resources: [.process("Resources")],
+            swiftSettings: [
+                .define("ENABLE_ACTIVITY_KIT"),
+            ]
         ),
     ]
 )
