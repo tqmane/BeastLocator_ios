@@ -39,7 +39,7 @@ Stableビルドでは隠し機能とする予定ですが、Beta では設定画
 
 ## ビルド方法
 
-このUbuntu環境では Xcode を使わず、`xtool` で IPA を生成します
+Xcode を使わず、`xtool` で IPA を生成します
 
 ```sh
 xtool dev build --ipa
