@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "目的地の方角と距離を表示するために現在地が必要です。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "ウィジェット更新と到達通知を正しく動かすため、バックグラウンド位置情報を使用します。";
+"NSLocationAlwaysUsageDescription" = "ウィジェット更新と到達通知を正しく動かすため、バックグラウンド位置情報を使用します。";
+"NSMotionUsageDescription" = "端末の向きを使って目的地の方角を正確に表示します。";

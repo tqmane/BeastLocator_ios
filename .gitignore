@@ -1,0 +1,14 @@
+.build/
+.swiftpm/
+xtool/
+DerivedData/
+Packages/
+*.ipa
+*.dSYM
+*.xcarchive
+*.app
+*.appex
+.DS_Store
+.idea/
+.vscode/
+*.xcuserstate

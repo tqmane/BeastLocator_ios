@@ -1,0 +1,22 @@
+import Foundation
+import CoreLocation
+
+public enum AppConstants {
+    public static let defaultDestination = DestinationCoordinate(lat: 35.665554, lng: 139.669717)
+    public static let arrivalThresholdMeters: CLLocationDistance = 50
+    public static let distanceMaskStepKilometers = 100
+    public static let distance114514Meters: CLLocationDistance = 114_514
+    public static let distanceMatchToleranceMeters: CLLocationDistance = 80
+    public static let distance114514EnterThresholdMeters = distance114514Meters + distanceMatchToleranceMeters
+    public static let defaultLiveUpdateStartDistanceMeters = 300
+    public static let defaultDistanceIntervalMeters = 1000
+    public static let minimumMeterSetting = 200
+    public static let maximumMeterSetting = 5000
+    public static let appGroupID = "group.jp.linkserver.beastlocatorios"
+    public static let displayedVersion = "0.9.0-Beta"
+    public static let shortVersion = "0.9.0"
+    public static let buildNumber = "202603241"
+    public static let revisionID = "260324_000001"
+    public static let widgetSmallKind = "BeastLocatorSmallWidget"
+    public static let widgetMediumKind = "BeastLocatorMediumWidget"
+}

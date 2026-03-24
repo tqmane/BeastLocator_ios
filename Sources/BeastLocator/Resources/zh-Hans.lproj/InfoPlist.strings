@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "需要当前位置来显示目的地的方向和距离。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "为了让微件更新和到达通知正常工作，会使用后台位置信息。";
+"NSLocationAlwaysUsageDescription" = "为了让微件更新和到达通知正常工作，会使用后台位置信息。";
+"NSMotionUsageDescription" = "会使用设备朝向来更准确地显示目的地方向。";

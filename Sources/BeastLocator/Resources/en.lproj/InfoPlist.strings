@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "Current location is needed to show the direction and distance to the destination.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Background location is used so widget updates and arrival notifications work correctly.";
+"NSLocationAlwaysUsageDescription" = "Background location is used so widget updates and arrival notifications work correctly.";
+"NSMotionUsageDescription" = "Device orientation is used to show the destination direction accurately.";

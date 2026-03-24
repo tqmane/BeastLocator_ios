@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>BeastLocator</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.9.0</string>
+    <key>CFBundleVersion</key>
+    <string>202603241</string>
+    <key>BeastLocatorVersionLabel</key>
+    <string>0.9.0-Beta</string>
+    <key>BeastLocatorRevisionID</key>
+    <string>260324_000001</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>目的地の方角と距離を表示するために現在地が必要です。</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>ウィジェット更新と到達通知を正しく動かすため、バックグラウンド位置情報を使用します。</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>ウィジェット更新と到達通知を正しく動かすため、バックグラウンド位置情報を使用します。</string>
+    <key>NSMotionUsageDescription</key>
+    <string>端末の向きを使って目的地の方角を正確に表示します。</string>
+    <key>NSSupportsLiveActivities</key>
+    <true/>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+        <string>audio</string>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+</dict>
+</plist>
