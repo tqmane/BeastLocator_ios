@@ -47,6 +47,8 @@ xtool dev build --ipa
 
 生成物は `xtool/BeastLocator.ipa` に出力されます
 
+ウィジェット / Live Activity を有効にしたまま通常署名で配布する場合は、メイン app と `PlugIns/BeastLocatorWidget.appex` の両方を同じチームで再署名し、`Config/App.entitlements` / `Config/BeastLocatorWidget.entitlements` と各 Info.plist の `BeastLocatorAppGroupID` を同じ App Group に揃えてください
+
 ## クレジット
 
 - 親プロジェクト / オリジナルAndroid版: https://github.com/Link2011-Act2/BeastLocator

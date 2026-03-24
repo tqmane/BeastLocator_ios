@@ -121,15 +121,15 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     var displayedVersion: String {
-        AppBuildInfo.displayedVersion(from: .main)
+        AppBuildInfo.displayedVersion(from: AppRuntime.bundle)
     }
 
     var revisionID: String {
-        AppBuildInfo.revisionID(from: .main)
+        AppBuildInfo.revisionID(from: AppRuntime.bundle)
     }
 
     var buildNumber: String {
-        AppBuildInfo.buildNumber(from: .main)
+        AppBuildInfo.buildNumber(from: AppRuntime.bundle)
     }
 
     var isStableChannel: Bool {
@@ -628,7 +628,9 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
 
         switch authorizationStatus {
         case .notDetermined:
-            locationCoordinator.requestWhenInUseAuthorization()
+            if !locationCoordinator.requestWhenInUseAuthorization() {
+                locationStartFailed = true
+            }
         case .restricted, .denied:
             break
         case .authorizedWhenInUse, .authorizedAlways:

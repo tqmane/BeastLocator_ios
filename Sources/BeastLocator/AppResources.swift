@@ -29,13 +29,14 @@ enum AppResources {
     }
 
     private static func resolveBundle(named name: String) -> Bundle? {
-        let directURLs = [
-            Bundle.main.resourceURL?.appendingPathComponent("\(name).bundle"),
-            Bundle.main.bundleURL.appendingPathComponent("\(name).bundle"),
-            Bundle.main.builtInPlugInsURL?.appendingPathComponent("\(name).bundle"),
-            Bundle.main.privateFrameworksURL?.appendingPathComponent("\(name).bundle"),
-            Bundle(for: BundleProbe.self).resourceURL?.appendingPathComponent("\(name).bundle")
-        ]
+        let directURLs = rootBundles.flatMap { root in
+            [
+                root.resourceURL?.appendingPathComponent("\(name).bundle"),
+                root.bundleURL.appendingPathComponent("\(name).bundle"),
+                root.builtInPlugInsURL?.appendingPathComponent("\(name).bundle"),
+                root.privateFrameworksURL?.appendingPathComponent("\(name).bundle"),
+            ]
+        }
 
         for url in directURLs.compactMap({ $0 }) {
             if let bundle = Bundle(url: url) {
@@ -43,20 +44,34 @@ enum AppResources {
             }
         }
 
-        if let enumerator = FileManager.default.enumerator(
-            at: Bundle.main.bundleURL,
-            includingPropertiesForKeys: [.isDirectoryKey],
-            options: [.skipsHiddenFiles]
-        ) {
-            for case let url as URL in enumerator {
-                guard url.lastPathComponent == "\(name).bundle" else { continue }
-                if let bundle = Bundle(url: url) {
-                    return bundle
+        for root in rootBundles {
+            if let enumerator = FileManager.default.enumerator(
+                at: root.bundleURL,
+                includingPropertiesForKeys: [.isDirectoryKey],
+                options: [.skipsHiddenFiles]
+            ) {
+                for case let url as URL in enumerator {
+                    guard url.lastPathComponent == "\(name).bundle" else { continue }
+                    if let bundle = Bundle(url: url) {
+                        return bundle
+                    }
                 }
             }
         }
 
         return nil
+    }
+
+    private static var rootBundles: [Bundle] {
+        var seen = Set<URL>()
+        var bundles: [Bundle] = []
+        for bundle in [Bundle(for: BundleProbe.self), Bundle.main] {
+            let url = bundle.bundleURL.standardizedFileURL.resolvingSymlinksInPath()
+            if seen.insert(url).inserted {
+                bundles.append(bundle)
+            }
+        }
+        return bundles
     }
 }
 

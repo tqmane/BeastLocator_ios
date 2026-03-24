@@ -12,6 +12,8 @@
     <string>0.9.0-Beta</string>
     <key>BeastLocatorRevisionID</key>
     <string>260324_000001</string>
+    <key>BeastLocatorAppGroupID</key>
+    <string>group.jp.linkserver.beastlocatorios</string>
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>目的地の方角と距離を表示するために現在地が必要です。</string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

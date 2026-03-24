@@ -44,12 +44,22 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
         CLLocationManager.locationServicesEnabled()
     }
 
-    func requestWhenInUseAuthorization() {
+    @discardableResult
+    func requestWhenInUseAuthorization() -> Bool {
+        guard AppRuntime.canRequestLocationAuthorization else {
+            return false
+        }
         manager.requestWhenInUseAuthorization()
+        return true
     }
 
-    func requestAlwaysAuthorization() {
+    @discardableResult
+    func requestAlwaysAuthorization() -> Bool {
+        guard AppRuntime.canRequestLocationAuthorization else {
+            return false
+        }
         manager.requestAlwaysAuthorization()
+        return true
     }
 
     func configureLocationUpdates(sceneActive: Bool, backgroundEnabled: Bool) {
@@ -93,6 +103,9 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
     func startHeading(mode: CompassSensorMode) {
         currentCompassMode = mode
         stopHeading()
+        guard AppRuntime.canUseMotionServices else {
+            return
+        }
         switch mode {
         case .rotationVector:
             if motionManager.isDeviceMotionAvailable {

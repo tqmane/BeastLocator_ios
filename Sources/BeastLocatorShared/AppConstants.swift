@@ -12,7 +12,8 @@ public enum AppConstants {
     public static let defaultDistanceIntervalMeters = 1000
     public static let minimumMeterSetting = 200
     public static let maximumMeterSetting = 5000
-    public static let appGroupID = "group.jp.linkserver.beastlocatorios"
+    public static let defaultAppGroupID = "group.jp.linkserver.beastlocatorios"
+    public static var appGroupID: String { AppRuntime.configuredAppGroupID }
     public static let displayedVersion = "0.9.0-Beta"
     public static let shortVersion = "0.9.0"
     public static let buildNumber = "202603241"
