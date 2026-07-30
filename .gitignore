@@ -12,3 +12,4 @@ Packages/
 .idea/
 .vscode/
 *.xcuserstate
+/build/

@@ -3,7 +3,7 @@ import UserNotifications
 import WidgetKit
 import BeastLocatorShared
 #if canImport(ActivityKit)
-import ActivityKit
+@preconcurrency import ActivityKit
 #endif
 
 @MainActor

@@ -203,17 +203,22 @@ struct IconCircleButton: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        Image(systemName: systemName)
+        let icon = Image(systemName: systemName)
             .font(.system(size: 18, weight: .semibold))
             .foregroundStyle(AppTheme.onSurface(for: colorScheme))
             .frame(width: 48, height: 48)
-            .background(
+
+        if #available(iOS 26.0, *) {
+            icon.glassEffect(.regular.interactive(), in: .circle)
+        } else {
+            icon.background(
                 Circle()
                     .fill(AppTheme.surfaceCard(for: colorScheme))
                     .overlay(
                         Circle().stroke(AppTheme.outline(for: colorScheme), lineWidth: 1)
                     )
             )
+        }
     }
 }
 
@@ -222,13 +227,17 @@ struct ToastView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        Text(message)
+        let toast = Text(message)
             .font(.system(size: 13, weight: .semibold))
             .foregroundStyle(AppTheme.onSurface(for: colorScheme))
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity)
-            .background(
+
+        if #available(iOS 26.0, *) {
+            toast.glassEffect(.regular, in: .rect(cornerRadius: 16))
+        } else {
+            toast.background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(AppTheme.surfaceCard(for: colorScheme))
                     .overlay(
@@ -236,5 +245,6 @@ struct ToastView: View {
                             .stroke(AppTheme.outline(for: colorScheme), lineWidth: 1)
                     )
             )
+        }
     }
 }

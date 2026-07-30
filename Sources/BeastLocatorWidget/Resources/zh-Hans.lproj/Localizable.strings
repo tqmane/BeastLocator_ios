@@ -1,7 +1,7 @@
-"app_name" = "BeastLocator";
+"app_name" = "野兽指南针";
 "settings" = "设置";
-"settings_subtitle" = "调整通知显示和微件设置";
-"arrow" = "方向箭头";
+"settings_subtitle" = "调整通知显示和小组件设置";
+"arrow" = "方角箭头";
 "waiting_location" = "正在获取当前位置...";
 "direction_placeholder" = "方向: --";
 "direction_label" = "方向: %@";
@@ -52,8 +52,8 @@
 "live_update_start_distance_help" = "设置范围为 200m 至 5km。";
 "live_update_start_distance_value_m" = "%d m";
 "live_update_start_distance_value_km" = "%.1f km";
-"widget_settings_title" = "微件设置";
-"widget_settings_help" = "微件方位显示";
+"widget_settings_title" = "小组件设置";
+"widget_settings_help" = "小组件方位显示";
 "background_location_section_title" = "后台更新";
 "background_location_section_help" = "关于后台运行的相关设置";
 "background_location_update_toggle" = "在后台更新位置";

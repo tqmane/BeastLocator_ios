@@ -76,6 +76,24 @@ struct SettingsScreen: View {
 
                         SectionCard {
                             VStack(alignment: .leading, spacing: 12) {
+                                SectionTitle(text: model.text("compass_settings_title"))
+                                Text(model.text("compass_settings_help"))
+                                    .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
+                                    .font(.system(size: 12))
+
+                                ToggleRow(
+                                    title: model.text("compass_legacy_mode_title"),
+                                    help: model.text("compass_legacy_mode_summary"),
+                                    isOn: Binding(
+                                        get: { model.compassSensorMode == .legacyOrientation },
+                                        set: { model.setLegacyCompassModeEnabled($0) }
+                                    )
+                                )
+                            }
+                        }
+
+                        SectionCard {
+                            VStack(alignment: .leading, spacing: 12) {
                                 SectionTitle(text: model.text("privacy_guard_title"))
                                 Text(model.text("privacy_guard_help"))
                                     .foregroundStyle(AppTheme.onSurfaceVariant(for: colorScheme))
@@ -216,21 +234,6 @@ struct SettingsScreen: View {
                                         model.debugResetDestination()
                                     }
                                     .buttonStyle(.bordered)
-
-                                    AccentCaption(text: model.text("debug_compass_mode_title"))
-                                        .padding(.top, 2)
-                                    SelectionButton(
-                                        title: model.text("debug_compass_mode_rotation_vector"),
-                                        selected: model.compassSensorMode == .rotationVector
-                                    ) {
-                                        model.setCompassSensorMode(.rotationVector)
-                                    }
-                                    SelectionButton(
-                                        title: model.text("debug_compass_mode_legacy"),
-                                        selected: model.compassSensorMode == .legacyOrientation
-                                    ) {
-                                        model.setCompassSensorMode(.legacyOrientation)
-                                    }
 
                                     DebugActionButton(title: model.text("debug_show_reached")) {
                                         model.debugMarkReached()
@@ -931,19 +934,24 @@ private struct SectionCard<Content: View>: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        let card = VStack(alignment: .leading, spacing: 0) {
             content
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(background ?? AppTheme.surfaceCard(for: colorScheme))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .stroke(borderColor ?? AppTheme.outline(for: colorScheme), lineWidth: lineWidth)
-                )
-        )
+
+        if #available(iOS 26.0, *), background == nil, borderColor == nil {
+            card.glassEffect(.regular, in: .rect(cornerRadius: 20))
+        } else {
+            card.background(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(background ?? AppTheme.surfaceCard(for: colorScheme))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(borderColor ?? AppTheme.outline(for: colorScheme), lineWidth: lineWidth)
+                    )
+            )
+        }
     }
 }
 
@@ -1085,7 +1093,19 @@ private struct CompactInfoCard: View {
             }
             .frame(maxWidth: .infinity, minHeight: 80, alignment: .leading)
             .padding(16)
-            .background(
+            .adaptiveGlassCard(for: colorScheme)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private extension View {
+    @ViewBuilder
+    func adaptiveGlassCard(for colorScheme: ColorScheme) -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular.interactive(), in: .rect(cornerRadius: 20))
+        } else {
+            background(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .fill(AppTheme.surfaceCard(for: colorScheme))
                     .overlay(
@@ -1094,7 +1114,6 @@ private struct CompactInfoCard: View {
                     )
             )
         }
-        .buttonStyle(.plain)
     }
 }
 

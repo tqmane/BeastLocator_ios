@@ -49,7 +49,12 @@ final class AudioCoordinator: NSObject, AVAudioPlayerDelegate {
     }
 
     nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        let completedPlayerID = ObjectIdentifier(player)
         Task { @MainActor in
+            guard let currentPlayer = self.player,
+                  ObjectIdentifier(currentPlayer) == completedPlayerID else {
+                return
+            }
             self.stop()
         }
     }

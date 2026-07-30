@@ -19,7 +19,6 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
 
     private let manager = CLLocationManager()
     private let motionManager = CMMotionManager()
-    private let motionQueue = OperationQueue()
     private var currentCompassMode: CompassSensorMode = .rotationVector
     private var currentDestination: DestinationCoordinate?
 
@@ -29,7 +28,6 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = 5
         manager.pausesLocationUpdatesAutomatically = false
-        motionQueue.qualityOfService = .userInteractive
     }
 
     var authorizationStatus: CLAuthorizationStatus {
@@ -113,12 +111,14 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
         case .rotationVector:
             if motionManager.isDeviceMotionAvailable {
                 motionManager.deviceMotionUpdateInterval = 1.0 / 10.0
-                motionManager.startDeviceMotionUpdates(using: .xMagneticNorthZVertical, to: motionQueue) { [weak self] motion, _ in
+                // LocationCoordinator is MainActor-isolated. Receiving Core Motion
+                // callbacks on a private queue violates that isolation in Swift 6
+                // and aborts with swift_task_reportUnexpectedExecutor.
+                motionManager.startDeviceMotionUpdates(using: .xMagneticNorthZVertical, to: .main) { [weak self] motion, _ in
                     guard let self, let motion else { return }
                     let heading = GeoMath.normalizeTo360((-motion.attitude.yaw) * 180 / .pi)
-                    Task { @MainActor in
-                        self.delegate?.locationCoordinator(self, didUpdateHeading: heading)
-                    }
+                    guard heading.isFinite else { return }
+                    self.delegate?.locationCoordinator(self, didUpdateHeading: heading)
                 }
             } else {
                 manager.startUpdatingHeading()

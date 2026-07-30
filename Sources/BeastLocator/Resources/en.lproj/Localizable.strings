@@ -52,6 +52,10 @@
 "live_update_start_distance_help" = "Can be set between 200m and 5km.";
 "live_update_start_distance_value_m" = "%d m";
 "live_update_start_distance_value_km" = "%.1f km";
+"compass_settings_title" = "Direction Guidance";
+"compass_settings_help" = "Settings for the compass and direction display";
+"compass_legacy_mode_title" = "Use Legacy Compass Mode";
+"compass_legacy_mode_summary" = "Uses the legacy compass measurement method. Try this if the standard compass is unstable.";
 "widget_settings_title" = "Widget Settings";
 "widget_settings_help" = "Widget orientation display";
 "background_location_section_title" = "Background Updates";
@@ -116,7 +120,7 @@
 "about_support_twitter_url" = "https://x.com/Link_2011A";
 "about_update_title" = "Update Info";
 "about_update_latest_format" = "Current Version: %@ (%d)";
-"about_update_notes" = "Latest Updates:\n• Fixed an issue where the app would crash when compass values were invalid.\n• Fixed a bug where the location permission dialog could duplicate repeatedly.\n• Added an Easter egg to the App Info screen.\n• Other bug fixes.";
+"about_update_notes" = "Latest Updates:\n• Moved compass selection to regular settings and improved stability.\n• Fixed a Swift Concurrency executor mismatch crash.\n• Fixed sound features overwriting the background-location preference.\n• Improved Simplified Chinese translations.\n• Added Liquid Glass support for iOS 26.";
 "about_easter_egg_title" = "Easter Egg";
 "about_oss_title" = "Open Source Licenses";
 "about_oss_help" = "View licenses, URLs, and texts for each library";
@@ -164,9 +168,6 @@
 "debug_destination_reset" = "Settings reset to default.";
 "debug_destination_mode_default" = "Current: %@, %@";
 "debug_destination_mode_override" = "Current: %@, %@";
-"debug_compass_mode_title" = "Compass Method";
-"debug_compass_mode_rotation_vector" = "Standard (Rotation Vector)";
-"debug_compass_mode_legacy" = "Legacy (Legacy Orientation)";
 "manual_destination_invalid" = "Enter Latitude between -90 to 90 and Longitude between -180 to 180.";
 "oss_no_dependencies_title" = "No external OSS dependencies";
 "oss_no_dependencies_message" = "This iOS port currently relies on Apple system frameworks, so there are no additional third-party OSS dependencies to list in-app.";

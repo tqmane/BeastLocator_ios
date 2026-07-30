@@ -1,0 +1,207 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* AppBuildInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* AppBuildInfo.swift */; };
+		A10000000000000000000002 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* AppConstants.swift */; };
+		A10000000000000000000003 /* AppRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* AppRuntime.swift */; };
+		A10000000000000000000004 /* AppVariantConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* AppVariantConfig.swift */; };
+		A10000000000000000000005 /* GeoMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* GeoMath.swift */; };
+		A10000000000000000000006 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* Models.swift */; };
+		A10000000000000000000007 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* SharedStore.swift */; };
+		A20000000000000000000001 /* AppLocalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* AppLocalizer.swift */; };
+		A20000000000000000000002 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* AppModel.swift */; };
+		A20000000000000000000003 /* AppResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* AppResources.swift */; };
+		A20000000000000000000004 /* AudioCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* AudioCoordinator.swift */; };
+		A20000000000000000000005 /* BeastLocatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* BeastLocatorApp.swift */; };
+		A20000000000000000000006 /* LocationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* LocationCoordinator.swift */; };
+		A20000000000000000000007 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000007 /* MainView.swift */; };
+		A20000000000000000000008 /* NotificationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000008 /* NotificationCoordinator.swift */; };
+		A20000000000000000000009 /* SettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000009 /* SettingsViews.swift */; };
+		A2000000000000000000000A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* Theme.swift */; };
+		A21000000000000000000001 /* AppLocalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* AppLocalizer.swift */; };
+		A21000000000000000000002 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* AppModel.swift */; };
+		A21000000000000000000003 /* AppResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* AppResources.swift */; };
+		A21000000000000000000004 /* AudioCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* AudioCoordinator.swift */; };
+		A21000000000000000000005 /* BeastLocatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* BeastLocatorApp.swift */; };
+		A21000000000000000000006 /* LocationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* LocationCoordinator.swift */; };
+		A21000000000000000000007 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000007 /* MainView.swift */; };
+		A21000000000000000000008 /* NotificationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000008 /* NotificationCoordinator.swift */; };
+		A21000000000000000000009 /* SettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000009 /* SettingsViews.swift */; };
+		A2100000000000000000000A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* Theme.swift */; };
+		A30000000000000000000001 /* BeastLocatorWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000000000000000000001 /* BeastLocatorWidget.swift */; };
+		A40000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000001 /* Assets.xcassets */; };
+		A40000000000000000000002 /* AppIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000002 /* AppIcon.png */; };
+		A40000000000000000000003 /* yjsnpi.png in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000003 /* yjsnpi.png */; };
+		A40000000000000000000004 /* annyui.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000004 /* annyui.jpg */; };
+		A40000000000000000000005 /* arrival_0km.wav in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000005 /* arrival_0km.wav */; };
+		A40000000000000000000006 /* distance_114514km.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000006 /* distance_114514km.mp3 */; };
+		A40000000000000000000007 /* distance_interval_kankaku.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000007 /* distance_interval_kankaku.mp3 */; };
+		A40000000000000000000008 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D41000000000000000000001 /* Localizable.strings */; };
+		A40000000000000000000009 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D41000000000000000000002 /* InfoPlist.strings */; };
+		A41000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000001 /* Assets.xcassets */; };
+		A41000000000000000000002 /* AppIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000002 /* AppIcon.png */; };
+		A41000000000000000000003 /* yjsnpi.png in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000003 /* yjsnpi.png */; };
+		A41000000000000000000004 /* annyui.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000004 /* annyui.jpg */; };
+		A41000000000000000000005 /* arrival_0km.wav in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000005 /* arrival_0km.wav */; };
+		A41000000000000000000006 /* distance_114514km.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000006 /* distance_114514km.mp3 */; };
+		A41000000000000000000007 /* distance_interval_kankaku.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000007 /* distance_interval_kankaku.mp3 */; };
+		A41000000000000000000008 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D41000000000000000000001 /* Localizable.strings */; };
+		A41000000000000000000009 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D41000000000000000000002 /* InfoPlist.strings */; };
+		A50000000000000000000001 /* yjsnpi.png in Resources */ = {isa = PBXBuildFile; fileRef = B50000000000000000000001 /* yjsnpi.png */; };
+		A50000000000000000000002 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D51000000000000000000001 /* Localizable.strings */; };
+		A60000000000000000000001 /* libBeastLocatorShared.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C10000000000000000000001 /* libBeastLocatorShared.a */; };
+		A60000000000000000000002 /* libBeastLocatorShared.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C10000000000000000000001 /* libBeastLocatorShared.a */; };
+		A60000000000000000000003 /* libBeastLocatorShared.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C10000000000000000000001 /* libBeastLocatorShared.a */; };
+		A60000000000000000000004 /* BeastLocatorWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C70000000000000000000002 /* BeastLocatorWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E10000000000000000000001 = {isa = PBXContainerItemProxy; containerPortal = F000000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = F100000000000000000000001; remoteInfo = BeastLocatorShared; };
+		E10000000000000000000002 = {isa = PBXContainerItemProxy; containerPortal = F000000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = F100000000000000000000004; remoteInfo = BeastLocatorWidget; };
+		E10000000000000000000003 = {isa = PBXContainerItemProxy; containerPortal = F000000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = F100000000000000000000001; remoteInfo = BeastLocatorShared; };
+		E10000000000000000000004 = {isa = PBXContainerItemProxy; containerPortal = F000000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = F100000000000000000000001; remoteInfo = BeastLocatorShared; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C60000000000000000000001 /* Embed App Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (A60000000000000000000004 /* BeastLocatorWidget.appex in Embed App Extensions */, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* AppBuildInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBuildInfo.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* AppRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRuntime.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* AppVariantConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVariantConfig.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* GeoMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoMath.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		B20000000000000000000001 /* AppLocalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocalizer.swift; sourceTree = "<group>"; };
+		B20000000000000000000002 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		B20000000000000000000003 /* AppResources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppResources.swift; sourceTree = "<group>"; };
+		B20000000000000000000004 /* AudioCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCoordinator.swift; sourceTree = "<group>"; };
+		B20000000000000000000005 /* BeastLocatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeastLocatorApp.swift; sourceTree = "<group>"; };
+		B20000000000000000000006 /* LocationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationCoordinator.swift; sourceTree = "<group>"; };
+		B20000000000000000000007 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		B20000000000000000000008 /* NotificationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationCoordinator.swift; sourceTree = "<group>"; };
+		B20000000000000000000009 /* SettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViews.swift; sourceTree = "<group>"; };
+		B2000000000000000000000A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B30000000000000000000001 /* BeastLocatorWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeastLocatorWidget.swift; sourceTree = "<group>"; };
+		B40000000000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000002 /* AppIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppIcon.png; sourceTree = "<group>"; };
+		B40000000000000000000003 /* yjsnpi.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = yjsnpi.png; sourceTree = "<group>"; };
+		B40000000000000000000004 /* annyui.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = annyui.jpg; sourceTree = "<group>"; };
+		B40000000000000000000005 /* arrival_0km.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = arrival_0km.wav; sourceTree = "<group>"; };
+		B40000000000000000000006 /* distance_114514km.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = distance_114514km.mp3; sourceTree = "<group>"; };
+		B40000000000000000000007 /* distance_interval_kankaku.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = distance_interval_kankaku.mp3; sourceTree = "<group>"; };
+		B40100000000000000000001 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B40100000000000000000002 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B40100000000000000000003 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		B40200000000000000000001 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B40200000000000000000002 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B40200000000000000000003 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B50000000000000000000001 /* yjsnpi.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = yjsnpi.png; sourceTree = "<group>"; };
+		B50100000000000000000001 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B50100000000000000000002 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B50100000000000000000003 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		B70000000000000000000001 /* App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		B70000000000000000000002 /* NonJailbreak-App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "NonJailbreak-App-Info.plist"; sourceTree = "<group>"; };
+		B70000000000000000000003 /* BeastLocatorWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "BeastLocatorWidget-Info.plist"; sourceTree = "<group>"; };
+		B70000000000000000000004 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		B70000000000000000000005 /* BeastLocatorWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BeastLocatorWidget.entitlements; sourceTree = "<group>"; };
+		B80000000000000000000001 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = SOURCE_ROOT; };
+		B80000000000000000000002 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = SOURCE_ROOT; };
+		C10000000000000000000001 /* libBeastLocatorShared.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libBeastLocatorShared.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		C20000000000000000000001 /* BeastLocator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeastLocator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C70000000000000000000001 /* BeastLocator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeastLocator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C70000000000000000000002 /* BeastLocatorWidget.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = BeastLocatorWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C50000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C50000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A60000000000000000000001 /* libBeastLocatorShared.a in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+		C50000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A60000000000000000000002 /* libBeastLocatorShared.a in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+		C50000000000000000000004 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A60000000000000000000003 /* libBeastLocatorShared.a in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D00000000000000000000001 = {isa = PBXGroup; children = (D10000000000000000000001 /* Sources */, D70000000000000000000001 /* Config */, B40000000000000000000001 /* Assets.xcassets */, B80000000000000000000001 /* README.md */, B80000000000000000000002 /* LICENSE */, D90000000000000000000001 /* Products */, ); sourceTree = "<group>"; };
+		D10000000000000000000001 /* Sources */ = {isa = PBXGroup; children = (D10000000000000000000002 /* BeastLocatorShared */, D20000000000000000000001 /* BeastLocator */, D30000000000000000000001 /* BeastLocatorWidget */, ); name = Sources; sourceTree = "<group>"; };
+		D10000000000000000000002 /* BeastLocatorShared */ = {isa = PBXGroup; children = (B10000000000000000000001, B10000000000000000000002, B10000000000000000000003, B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, B10000000000000000000007, ); path = Sources/BeastLocatorShared; sourceTree = SOURCE_ROOT; };
+		D20000000000000000000001 /* BeastLocator */ = {isa = PBXGroup; children = (B20000000000000000000001, B20000000000000000000002, B20000000000000000000003, B20000000000000000000004, B20000000000000000000005, B20000000000000000000006, B20000000000000000000007, B20000000000000000000008, B20000000000000000000009, B2000000000000000000000A, D40000000000000000000001 /* Resources */, ); path = Sources/BeastLocator; sourceTree = SOURCE_ROOT; };
+		D30000000000000000000001 /* BeastLocatorWidget */ = {isa = PBXGroup; children = (B30000000000000000000001, D50000000000000000000001 /* Resources */, ); path = Sources/BeastLocatorWidget; sourceTree = SOURCE_ROOT; };
+		D40000000000000000000001 /* Resources */ = {isa = PBXGroup; children = (B40000000000000000000002, B40000000000000000000003, B40000000000000000000004, B40000000000000000000005, B40000000000000000000006, B40000000000000000000007, D41000000000000000000001 /* Localizable.strings */, D41000000000000000000002 /* InfoPlist.strings */, ); path = Resources; sourceTree = "<group>"; };
+		D50000000000000000000001 /* Resources */ = {isa = PBXGroup; children = (B50000000000000000000001, D51000000000000000000001 /* Localizable.strings */, ); path = Resources; sourceTree = "<group>"; };
+		D70000000000000000000001 /* Config */ = {isa = PBXGroup; children = (B70000000000000000000001, B70000000000000000000002, B70000000000000000000003, B70000000000000000000004, B70000000000000000000005, ); path = Config; sourceTree = SOURCE_ROOT; };
+		D90000000000000000000001 /* Products */ = {isa = PBXGroup; children = (C10000000000000000000001, C20000000000000000000001, C70000000000000000000001, C70000000000000000000002, ); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F10000000000000000000001 /* BeastLocatorShared */ = {isa = PBXNativeTarget; buildConfigurationList = F30000000000000000000001; buildPhases = (C30000000000000000000001 /* Sources */, C50000000000000000000001 /* Frameworks */, ); buildRules = (); dependencies = (); name = BeastLocatorShared; productName = BeastLocatorShared; productReference = C10000000000000000000001; productType = "com.apple.product-type.library.static"; };
+		F10000000000000000000002 /* TrollStore */ = {isa = PBXNativeTarget; buildConfigurationList = F30000000000000000000002; buildPhases = (C30000000000000000000002 /* Sources */, C40000000000000000000001 /* Resources */, C50000000000000000000002 /* Frameworks */, C60000000000000000000001 /* Embed App Extensions */, ); buildRules = (); dependencies = (E20000000000000000000001, E20000000000000000000002, ); name = TrollStore; productName = BeastLocator; productReference = C20000000000000000000001; productType = "com.apple.product-type.application"; };
+		F10000000000000000000003 /* NonJailbreak */ = {isa = PBXNativeTarget; buildConfigurationList = F30000000000000000000003; buildPhases = (C30000000000000000000003 /* Sources */, C40000000000000000000002 /* Resources */, C50000000000000000000003 /* Frameworks */, ); buildRules = (); dependencies = (E20000000000000000000003, ); name = NonJailbreak; productName = BeastLocator; productReference = C70000000000000000000001; productType = "com.apple.product-type.application"; };
+		F10000000000000000000004 /* BeastLocatorWidget */ = {isa = PBXNativeTarget; buildConfigurationList = F30000000000000000000004; buildPhases = (C30000000000000000000004 /* Sources */, C40000000000000000000003 /* Resources */, C50000000000000000000004 /* Frameworks */, ); buildRules = (); dependencies = (E20000000000000000000004, ); name = BeastLocatorWidget; productName = BeastLocatorWidget; productReference = C70000000000000000000002; productType = "com.apple.product-type.app-extension"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F000000000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 2640; LastUpgradeCheck = 2640; TargetAttributes = {F100000000000000000000001 = {CreatedOnToolsVersion = 26.4; }; F100000000000000000000002 = {CreatedOnToolsVersion = 26.4; }; F100000000000000000000003 = {CreatedOnToolsVersion = 26.4; }; F100000000000000000000004 = {CreatedOnToolsVersion = 26.4; }; }; }; buildConfigurationList = F30000000000000000000000; compatibilityVersion = "Xcode 14.0"; developmentRegion = ja; hasScannedForEncodings = 0; knownRegions = (ja, en, Base, "zh-Hans", ); mainGroup = D00000000000000000000001; productRefGroup = D90000000000000000000001 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (F10000000000000000000001, F10000000000000000000002, F10000000000000000000003, F10000000000000000000004, ); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C40000000000000000000001 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A40000000000000000000001, A40000000000000000000002, A40000000000000000000003, A40000000000000000000004, A40000000000000000000005, A40000000000000000000006, A40000000000000000000007, A40000000000000000000008, A40000000000000000000009, ); runOnlyForDeploymentPostprocessing = 0; };
+		C40000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A41000000000000000000001, A41000000000000000000002, A41000000000000000000003, A41000000000000000000004, A41000000000000000000005, A41000000000000000000006, A41000000000000000000007, A41000000000000000000008, A41000000000000000000009, ); runOnlyForDeploymentPostprocessing = 0; };
+		C40000000000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A50000000000000000000001, A50000000000000000000002, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C30000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000005, A10000000000000000000006, A10000000000000000000007, ); runOnlyForDeploymentPostprocessing = 0; };
+		C30000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A20000000000000000000001, A20000000000000000000002, A20000000000000000000003, A20000000000000000000004, A20000000000000000000005, A20000000000000000000006, A20000000000000000000007, A20000000000000000000008, A20000000000000000000009, A2000000000000000000000A, ); runOnlyForDeploymentPostprocessing = 0; };
+		C30000000000000000000003 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A21000000000000000000001, A21000000000000000000002, A21000000000000000000003, A21000000000000000000004, A21000000000000000000005, A21000000000000000000006, A21000000000000000000007, A21000000000000000000008, A21000000000000000000009, A2100000000000000000000A, ); runOnlyForDeploymentPostprocessing = 0; };
+		C30000000000000000000004 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A30000000000000000000001, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E20000000000000000000001 = {isa = PBXTargetDependency; target = F100000000000000000000001 /* BeastLocatorShared */; targetProxy = E100000000000000000000001; };
+		E20000000000000000000002 = {isa = PBXTargetDependency; target = F100000000000000000000004 /* BeastLocatorWidget */; targetProxy = E100000000000000000000002; };
+		E20000000000000000000003 = {isa = PBXTargetDependency; target = F100000000000000000000001 /* BeastLocatorShared */; targetProxy = E100000000000000000000003; };
+		E20000000000000000000004 = {isa = PBXTargetDependency; target = F100000000000000000000001 /* BeastLocatorShared */; targetProxy = E100000000000000000000004; };
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		D41000000000000000000001 /* Localizable.strings */ = {isa = PBXVariantGroup; children = (B40100000000000000000001, B40100000000000000000002, B40100000000000000000003, ); name = Localizable.strings; sourceTree = "<group>"; };
+		D41000000000000000000002 /* InfoPlist.strings */ = {isa = PBXVariantGroup; children = (B40200000000000000000001, B40200000000000000000002, B40200000000000000000003, ); name = InfoPlist.strings; sourceTree = "<group>"; };
+		D51000000000000000000001 /* Localizable.strings */ = {isa = PBXVariantGroup; children = (B50100000000000000000001, B50100000000000000000002, B50100000000000000000003, ); name = Localizable.strings; sourceTree = "<group>"; };
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		F40000000000000000000001 /* Debug-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; IPHONEOS_DEPLOYMENT_TARGET = 16.4; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TROLLSTORE"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 6.0; }; name = "Debug-TrollStore"; };
+		F40000000000000000000002 /* Release-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; IPHONEOS_DEPLOYMENT_TARGET = 16.4; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = TROLLSTORE; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_VERSION = 6.0; VALIDATE_PRODUCT = YES; }; name = "Release-TrollStore"; };
+		F40000000000000000000003 /* Debug-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; IPHONEOS_DEPLOYMENT_TARGET = 16.4; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG NONJAILBREAK"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 6.0; }; name = "Debug-NonJailbreak"; };
+		F40000000000000000000004 /* Release-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; IPHONEOS_DEPLOYMENT_TARGET = 16.4; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = NONJAILBREAK; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_VERSION = 6.0; VALIDATE_PRODUCT = YES; }; name = "Release-NonJailbreak"; };
+		F41000000000000000000001 /* Debug-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {DEFINES_MODULE = YES; MACH_O_TYPE = staticlib; PRODUCT_MODULE_NAME = BeastLocatorShared; PRODUCT_NAME = BeastLocatorShared; SKIP_INSTALL = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TROLLSTORE"; }; name = "Debug-TrollStore"; };
+		F41000000000000000000002 /* Release-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {DEFINES_MODULE = YES; MACH_O_TYPE = staticlib; PRODUCT_MODULE_NAME = BeastLocatorShared; PRODUCT_NAME = BeastLocatorShared; SKIP_INSTALL = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = TROLLSTORE; }; name = "Release-TrollStore"; };
+		F41000000000000000000003 /* Debug-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {DEFINES_MODULE = YES; MACH_O_TYPE = staticlib; PRODUCT_MODULE_NAME = BeastLocatorShared; PRODUCT_NAME = BeastLocatorShared; SKIP_INSTALL = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG NONJAILBREAK"; }; name = "Debug-NonJailbreak"; };
+		F41000000000000000000004 /* Release-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {DEFINES_MODULE = YES; MACH_O_TYPE = staticlib; PRODUCT_MODULE_NAME = BeastLocatorShared; PRODUCT_NAME = BeastLocatorShared; SKIP_INSTALL = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = NONJAILBREAK; }; name = "Release-NonJailbreak"; };
+		F42000000000000000000001 /* Debug-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Config/App.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Config/App-Info.plist; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios; PRODUCT_NAME = BeastLocator; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TROLLSTORE"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Debug-TrollStore"; };
+		F42000000000000000000002 /* Release-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Config/App.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Config/App-Info.plist; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios; PRODUCT_NAME = BeastLocator; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = TROLLSTORE; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Release-TrollStore"; };
+		F42000000000000000000003 /* Debug-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "Config/NonJailbreak-App-Info.plist"; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios; PRODUCT_NAME = BeastLocator; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG NONJAILBREAK"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Debug-NonJailbreak"; };
+		F42000000000000000000004 /* Release-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "Config/NonJailbreak-App-Info.plist"; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios; PRODUCT_NAME = BeastLocator; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = NONJAILBREAK; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Release-NonJailbreak"; };
+		F43000000000000000000001 /* Debug-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = Config/BeastLocatorWidget.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "Config/BeastLocatorWidget-Info.plist"; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios.widget; PRODUCT_NAME = BeastLocatorWidget; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TROLLSTORE"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Debug-TrollStore"; };
+		F43000000000000000000002 /* Release-TrollStore */ = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = Config/BeastLocatorWidget.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "Config/BeastLocatorWidget-Info.plist"; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios.widget; PRODUCT_NAME = BeastLocatorWidget; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = TROLLSTORE; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Release-TrollStore"; };
+		F43000000000000000000003 /* Debug-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "Config/BeastLocatorWidget-Info.plist"; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios.widget; PRODUCT_NAME = BeastLocatorWidget; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG NONJAILBREAK"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Debug-NonJailbreak"; };
+		F43000000000000000000004 /* Release-NonJailbreak */ = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 202603281; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "Config/BeastLocatorWidget-Info.plist"; MARKETING_VERSION = 0.9.5; PRODUCT_BUNDLE_IDENTIFIER = jp.linkserver.beastlocatorios.widget; PRODUCT_NAME = BeastLocatorWidget; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_ACTIVE_COMPILATION_CONDITIONS = NONJAILBREAK; TARGETED_DEVICE_FAMILY = "1,2"; }; name = "Release-NonJailbreak"; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F30000000000000000000000 /* Build configuration list for PBXProject */ = {isa = XCConfigurationList; buildConfigurations = (F40000000000000000000001, F40000000000000000000002, F40000000000000000000003, F40000000000000000000004, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Release-TrollStore"; };
+		F30000000000000000000001 /* BeastLocatorShared */ = {isa = XCConfigurationList; buildConfigurations = (F41000000000000000000001, F41000000000000000000002, F41000000000000000000003, F41000000000000000000004, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Release-TrollStore"; };
+		F30000000000000000000002 /* TrollStore */ = {isa = XCConfigurationList; buildConfigurations = (F42000000000000000000001, F42000000000000000000002, F42000000000000000000003, F42000000000000000000004, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Release-TrollStore"; };
+		F30000000000000000000003 /* NonJailbreak */ = {isa = XCConfigurationList; buildConfigurations = (F42000000000000000000001, F42000000000000000000002, F42000000000000000000003, F42000000000000000000004, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Release-NonJailbreak"; };
+		F30000000000000000000004 /* BeastLocatorWidget */ = {isa = XCConfigurationList; buildConfigurations = (F43000000000000000000001, F43000000000000000000002, F43000000000000000000003, F43000000000000000000004, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Release-TrollStore"; };
+/* End XCConfigurationList section */
+	};
+	rootObject = F000000000000000000000001 /* Project object */;
+}

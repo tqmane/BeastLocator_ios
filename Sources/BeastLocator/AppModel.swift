@@ -401,7 +401,12 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     func setCompassSensorMode(_ mode: CompassSensorMode) {
         compassSensorMode = mode
         store.compassSensorMode = mode
+        hasHeadingSample = false
         configureRuntime()
+    }
+
+    func setLegacyCompassModeEnabled(_ enabled: Bool) {
+        setCompassSensorMode(enabled ? .legacyOrientation : .rotationVector)
     }
 
     func setCompassSmoothingEnabled(_ enabled: Bool) {
@@ -904,10 +909,6 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
     }
 
     private func enforceBackgroundRequirementForSounds() {
-        if isBackgroundToggleLocked && !backgroundLocationUpdateEnabled {
-            backgroundLocationUpdateEnabled = true
-            store.backgroundLocationUpdateEnabled = true
-        }
         configureRuntime()
         evaluatePermissionFlow()
     }
@@ -978,7 +979,8 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
         }
         let delta = GeoMath.normalizeSignedRotation(heading - currentHeading)
         guard delta.isFinite else { return heading }
-        let smoothed = GeoMath.normalizeTo360(currentHeading + (delta * 0.25))
+        let smoothingFactor = compassSensorMode == .legacyOrientation ? 0.10 : 0.15
+        let smoothed = GeoMath.normalizeTo360(currentHeading + (delta * smoothingFactor))
         return smoothed.isFinite ? smoothed : heading
     }
 

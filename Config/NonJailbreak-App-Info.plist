@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>BeastLocator</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.9.5</string>
+    <key>CFBundleVersion</key>
+    <string>202603281</string>
+    <key>BeastLocatorVersionLabel</key>
+    <string>0.9.5-Beta</string>
+    <key>BeastLocatorRevisionID</key>
+    <string>260328_000001</string>
+    <key>BeastLocatorSupportsWidgets</key>
+    <false/>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>目的地の方角と距離を表示するために現在地が必要です。</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>到達通知と音声再生を正しく動かすため、バックグラウンド位置情報を使用します。</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>到達通知と音声再生を正しく動かすため、バックグラウンド位置情報を使用します。</string>
+    <key>NSMotionUsageDescription</key>
+    <string>端末の向きを使って目的地の方角を正確に表示します。</string>
+    <key>NSSupportsLiveActivities</key>
+    <false/>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+        <string>audio</string>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+</dict>
+</plist>

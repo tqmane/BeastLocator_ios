@@ -1,7 +1,7 @@
 import Foundation
 import CoreLocation
 #if canImport(ActivityKit)
-import ActivityKit
+@preconcurrency import ActivityKit
 #endif
 
 public struct DestinationCoordinate: Codable, Equatable, Hashable, Sendable {
@@ -77,7 +77,7 @@ public struct WidgetSnapshot: Codable, Sendable {
 #if canImport(ActivityKit)
 @available(iOS 16.1, *)
 public struct ApproachProgressAttributes: ActivityAttributes {
-    public struct ContentState: Codable, Hashable {
+    public struct ContentState: Codable, Hashable, Sendable {
         public var remainingMeters: Double
         public var progressPercent: Int
         public var destinationAnswered: Bool
