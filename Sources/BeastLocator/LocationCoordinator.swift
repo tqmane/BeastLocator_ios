@@ -20,6 +20,7 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
     private let manager = CLLocationManager()
     private let motionManager = CMMotionManager()
     private var currentCompassMode: CompassSensorMode = .rotationVector
+    private var headingUsesLocationManager = false
     private var currentDestination: DestinationCoordinate?
 
     override init() {
@@ -28,6 +29,7 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = 5
         manager.pausesLocationUpdatesAutomatically = false
+        manager.headingOrientation = .portrait
     }
 
     var authorizationStatus: CLAuthorizationStatus {
@@ -102,33 +104,46 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
     }
 
     func startHeading(mode: CompassSensorMode) {
-        currentCompassMode = mode
         stopHeading()
+        currentCompassMode = mode
         guard AppRuntime.canUseMotionServices else {
             return
         }
         switch mode {
         case .rotationVector:
-            if motionManager.isDeviceMotionAvailable {
+            let availableReferenceFrames = CMMotionManager.availableAttitudeReferenceFrames()
+            if motionManager.isDeviceMotionAvailable,
+               availableReferenceFrames.contains(.xTrueNorthZVertical) {
                 motionManager.deviceMotionUpdateInterval = 1.0 / 10.0
                 // LocationCoordinator is MainActor-isolated. Receiving Core Motion
                 // callbacks on a private queue violates that isolation in Swift 6
                 // and aborts with swift_task_reportUnexpectedExecutor.
-                motionManager.startDeviceMotionUpdates(using: .xMagneticNorthZVertical, to: .main) { [weak self] motion, _ in
-                    guard let self, let motion else { return }
-                    let heading = GeoMath.normalizeTo360((-motion.attitude.yaw) * 180 / .pi)
+                motionManager.startDeviceMotionUpdates(using: .xTrueNorthZVertical, to: .main) { [weak self] motion, _ in
+                    guard let self,
+                          self.currentCompassMode == .rotationVector,
+                          !self.headingUsesLocationManager,
+                          let motion else { return }
+                    // This reference frame reports yaw for the device's +X axis
+                    // (the right edge in portrait). Convert it to the screen's
+                    // top edge so both compass modes describe the same direction.
+                    let heading = GeoMath.normalizeTo360(
+                        (-motion.attitude.yaw) * 180 / .pi - 90
+                    )
                     guard heading.isFinite else { return }
                     self.delegate?.locationCoordinator(self, didUpdateHeading: heading)
                 }
             } else {
+                headingUsesLocationManager = true
                 manager.startUpdatingHeading()
             }
         case .legacyOrientation:
+            headingUsesLocationManager = true
             manager.startUpdatingHeading()
         }
     }
 
     func stopHeading() {
+        headingUsesLocationManager = false
         manager.stopUpdatingHeading()
         motionManager.stopDeviceMotionUpdates()
     }
@@ -147,9 +162,13 @@ final class LocationCoordinator: NSObject, @preconcurrency CLLocationManagerDele
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
-        let value = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
-        guard value >= 0 else { return }
-        delegate?.locationCoordinator(self, didUpdateHeading: GeoMath.normalizeTo360(value))
+        guard headingUsesLocationManager,
+              newHeading.headingAccuracy >= 0,
+              newHeading.trueHeading >= 0 else { return }
+        delegate?.locationCoordinator(
+            self,
+            didUpdateHeading: GeoMath.normalizeTo360(newHeading.trueHeading)
+        )
     }
 
     func locationManager(_ manager: CLLocationManager, monitoringDidFailFor region: CLRegion?, withError error: Error) {

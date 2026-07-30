@@ -175,7 +175,9 @@ private struct WidgetContentView: View {
         } else {
             displayBearing = bearing
         }
-        let normalized = GeoMath.normalizeTo360(displayBearing - 45)
+        let normalized = GeoMath.normalizeTo360(
+            displayBearing - AppConstants.pointerImageTipBearingDegrees
+        )
         return normalized.isFinite ? normalized : 0
     }
 

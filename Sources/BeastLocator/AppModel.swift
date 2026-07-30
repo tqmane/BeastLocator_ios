@@ -199,7 +199,9 @@ final class AppModel: NSObject, ObservableObject, LocationCoordinatorDelegate {
 
     var arrowRotationDegrees: Double {
         guard let bearing = absoluteBearing else { return 0 }
-        return GeoMath.normalizeSignedRotation(bearing - currentHeading - 45)
+        return GeoMath.normalizeSignedRotation(
+            bearing - currentHeading - AppConstants.pointerImageTipBearingDegrees
+        )
     }
 
     var shouldShowLoadingArrow: Bool {

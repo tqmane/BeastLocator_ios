@@ -12,6 +12,8 @@ public enum AppConstants {
     public static let defaultDistanceIntervalMeters = 1000
     public static let minimumMeterSetting = 200
     public static let maximumMeterSetting = 5000
+    /// Clockwise angle from the image's top edge to the raised fingertip.
+    public static let pointerImageTipBearingDegrees = 35.3
     public static let defaultAppGroupID = "group.jp.linkserver.beastlocatorios"
     public static var appGroupID: String? { AppRuntime.configuredAppGroupID }
     public static let displayedVersion = AppVariantConfig.versionLabel
